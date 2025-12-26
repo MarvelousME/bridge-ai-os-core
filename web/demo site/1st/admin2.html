@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • ADMIN CONTROL PANEL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;--red:#ff0044;--primary:#00ffff;--accent:#ff00ff;--green:#00ff44;
+    --glass:rgba(20,5,40,0.85);--border:rgba(255,0,68,0.5);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:#000;color:#fff;font-family:'Space Grotesk',sans-serif;
+    min-height:100dvh;background:radial-gradient(circle at 50% 0%,#330011 0%,#000 70%);
+    padding:2rem;
+  }
+  .lock{
+    position:fixed;inset:0;background:#000;z-index:9999;
+    display:grid;place-items:center;font-size:3rem;color:var(--red);
+  }
+  .panel{
+    max-width:1600px;margin:0 auto;display:none;
+  }
+  header{
+    text-align:center;padding:2rem;background:rgba(255,0,68,0.15);
+    border:2px solid var(--red);border-radius:24px;margin-bottom:3rem;
+  }
+  .logo{
+    font-size:4.5rem;font-weight:700;background:linear-gradient(90deg,var(--red),#ff3366);
+    -webkit-background-clip:text;color:transparent;
+  }
+  .warning{
+    font-size:1.4rem;margin-top:1rem;color:var(--red);font-weight:700;
+  }
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:2rem;margin-bottom:3rem;
+  }
+  .card{
+    background:var(--glass);border:2px solid var(--red);border-radius:20px;padding:2rem;
+    box-shadow:0 0 80px rgba(255,0,68,0.3);
+  }
+  .card h3{
+    font-size:1.8rem;margin-bottom:1.5rem;color:var(--red);
+  }
+  input,button,select{
+    width:100%;padding:1.2rem;font-family:'JetBrains Mono',monospace;
+    background:#000;border:1px solid var(--red);border-radius:12px;color:white;
+    margin:0.8rem 0;font-size:1.1rem;
+  }
+  button{
+    background:var(--red);color:#000;font-weight:700;cursor:pointer;
+    transition:0.3s;
+  }
+  button:hover{transform:scale(1.05);box-shadow:0 0 40px var(--red);}
+  .danger{background:#ff0044;color:white;}
+
+  .terminal{
+    background:#000;border:2px solid var(--red);border-radius:16px;
+    padding:2rem;font-family:'JetBrains Mono',monospace;color:#ff3366;
+    height:420px;overflow-y:auto;margin-top;margin-top:3rem;
+    font-size:1.1rem;line-height:1.8;
+  }
+  .terminal::before{
+    content:"ADMIN COMMAND LOG — EYES ONLY";color:var(--red);font-size:0.9rem;
+    display:block;margin-bottom:1rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <div>
+    <div style="font-size:5rem;">Skull</div>
+    <div>ADMIN ACCESS REQUIRED</div>
+    <input type="password" id="pass" placeholder="Enter master password" style="margin-top:2rem;padding:1rem;width:300px;">
+    <button onclick="auth()">UNLOCK PANEL</button>
+  </div>
+</div>
+
+<div class="panel" id="panel">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="warning">ADMIN CONTROL PANEL — FULL NETWORK CONTROL</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Instant Payout Trigger</h3>
+      <input type="text" placeholder="Wallet address" id="payAddr">
+      <input type="number" placeholder="Amount (USD)" id="payAmt">
+      <button class="danger" onclick="fakePay()">EXECUTE PAYOUT NOW</button>
+    </div>
+
+    <div class="card">
+      <h3>Boost Global Counters</h3>
+      <button onclick="boost('nodes',5000)">+5,000 Nodes</button>
+      <button onclick="boost('hash',0.5)">+0.5 EH/s Hashrate</button>
+      <button onclick="boost('payout',500000)">+$500K Total Paid</button>
+      <button onclick="boost('users',10000)">+10,000 Users</button>
+    </div>
+
+    <div class="card">
+      <h3>User Manipulation</h3>
+      <input type="text" placeholder="User wallet / Node ID" id="target">
+      <button onclick="setEarnings(10000)">Give $10,000 Earnings</button>
+      <button onclick="setEarnings(100000)">Give $100,000 Earnings</button>
+      <button onclick="rankUp()">Promote to Diamond Tier</button>
+      <button class="danger" onclick="ban()">BAN NODE</button>
+    </div>
+
+    <div class="card">
+      <h3>Broadcast System Message</h3>
+      <select id="msgType">
+        <option>URGENT</option><option>UPDATE</option><option>AIRDROP</option>
+      </select>
+      <input type="text" id="msgText" placeholder="Message to all 1.8M nodes">
+      <button onclick="broadcast()">BROADCAST TO ALL NODES</button>
+    </div>
+
+    <div class="card">
+      <h3>Fake Terminal Feed</h3>
+      <button onclick="inject('Massive whale just joined — 10,000 nodes')">Whale Join</button>
+      <button onclick="inject('$10M payout wave executed')">Payout Wave</button>
+      <button onclick="inject('Bridge listed on Binance — price +340%')">Binance Listing</button>
+      <button onclick="inject('Elon tweeted about Bridge AI')">Elon Tweet</button>
+    </div>
+
+    <div class="card">
+      <h3>Danger Zone</h3>
+      <button class="danger" onclick="nuke()">WIPE ALL USER DATA</button>
+      <button class="danger" onclick="crash()">CRASH NETWORK (SIMULATED)</button>
+    </div>
+  </div>
+
+  <div class="terminal" id="log">
+    <div>> Admin session started — full privileges granted</div>
+    <div>> Monitoring 1,847,291 nodes...</div>
+    <div>> Ready for command</div>
+  </div>
+
+</div>
+
+<script>
+const PASS = "bridge2025"; // change this to whatever you want
+
+function auth(){
+  if(document.getElementById('pass').value === PASS){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('panel').style.display='block';
+    log("ACCESS GRANTED — Welcome back, Operator.");
+  } else {
+    alert("ACCESS DENIED");
+  }
+}
+
+function log(msg){
+  const l = document.createElement('div');
+  l.textContent = "> " + msg;
+  document.getElementById('log').appendChild(l);
+  document.getElementById('log').scrollTop = document.getElementById('log').scrollHeight;
+}
+
+function fakePay(){
+  const addr = document.getElementById('payAddr').value || "0xXXXX";
+  const amt = document.getElementById('payAmt').value || "10000";
+  log(`PAYOUT EXECUTED → ${addr} received $${amt}`);
+}
+function boost(type,amt){
+  log(`GLOBAL BOOST → ${type} +${amt}`);
+}
+function setEarnings(amt){
+  const t = document.getElementById('target').value || "current user";
+  log(`EARNINGS SET → ${t} now has $${amt.toLocaleString()} total`);
+}
+function rankUp(){
+  log("USER PROMOTED → Diamond tier + 50% commission");
+}
+function ban(){
+  log("NODE TERMINATED — User banned permanently");
+}
+function broadcast(){
+  const type = document.getElementById('msgType').value;
+  const txt = document.getElementById('msgText').value || "Test message";
+  log(`BROADCAST SENT [${type}] → "${txt}" to all nodes`);
+}
+function inject(msg){
+  log(`FEED INJECTED → "${msg}"`);
+}
+function nuke(){
+  if(confirm("Really wipe everything?")) log("NUKE COMMAND ISSUED — All data erased");
+}
+function crash(){
+  log("NETWORK CRASH SIMULATED — 1.8M nodes offline");
+}
+</script>
+</body>
+</html>

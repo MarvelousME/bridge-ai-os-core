@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • The First OS That Pays You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT SUITE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   THEME VARIABLES
+=========================================================== */
+:root {
+  --bg: #000000;
+  --primary: #00fff2;
+  --accent: #ff00f7;
+  --text: #ffffff;
+  --glass: rgba(10, 10, 30, 0.55);
+  --border: rgba(0, 255, 255, 0.28);
+}
+
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* PAGE */
+body {
+  background: #000;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+/* ===========================================================
+   BACKGROUND: QUANTUM GLOW + GRID
+=========================================================== */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,255,255,0.09), transparent 72%),
+              repeating-linear-gradient(0deg, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 2px, transparent 2px, transparent 4px),
+              repeating-linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 2px, transparent 2px, transparent 4px);
+  pointer-events: none;
+  opacity: 0.13;
+  z-index: 0;
+}
+
+.glow-orb {
+  position: fixed;
+  width: 800px;
+  height: 800px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, #00fff2 0%, transparent 70%);
+  filter: blur(140px);
+  opacity: 0.18;
+  animation: orbPulse 9s infinite alternate ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes orbPulse {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.15; }
+  100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.22; }
+}
+
+/* ===========================================================
+   3D HOLOGRAPHIC GLOBE
+=========================================================== */
+.holo-globe {
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(72deg);
+  opacity: 0.08;
+  animation: spin 32s linear infinite;
+  perspective: 1200px;
+}
+
+.ring {
+  position: absolute;
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}
+
+.ring:nth-child(1) { transform: rotateY(0deg); }
+.ring:nth-child(2) { transform: rotateY(35deg); }
+.ring:nth-child(3) { transform: rotateY(70deg); }
+.ring:nth-child(4) { transform: rotateY(110deg); }
+.ring:nth-child(5) { transform: rotateY(150deg); }
+
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(0deg); }
+  to   { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(360deg); }
+}
+
+/* ===========================================================
+   HERO SECTION
+=========================================================== */
+.hero {
+  position: relative;
+  padding: 4rem 2rem;
+  text-align: center;
+  z-index: 5;
+}
+
+h1 {
+  font-size: clamp(4rem, 12vw, 14rem);
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  text-shadow: 0 0 70px rgba(0,255,255,0.5);
+}
+
+.tagline {
+  font-size: clamp(1.4rem, 2.2vw, 2.4rem);
+  margin: 2rem auto 4rem;
+  max-width: 820px;
+  background: linear-gradient(90deg, #ffffff, #888888);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ===========================================================
+   GLASS STATS CARDS
+=========================================================== */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.stat {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  border-radius: 22px;
+  padding: 2.2rem 3.4rem;
+  min-width: 260px;
+  box-shadow: 0 0 40px rgba(0,255,255,0.18);
+  text-align: center;
+}
+
+.stat .num {
+  font-size: 4.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-shadow: 0 0 35px var(--primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===========================================================
+   BUTTON
+=========================================================== */
+.btn {
+  padding: 1.7rem 5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  color: #000;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 90px rgba(0,255,255,0.65);
+  transition: all 0.35s cubic-bezier(.19,1,.22,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  transform: translateY(-10px) scale(1.08);
+  box-shadow: 0 0 120px rgba(0,255,255,0.95);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.btn:hover::before {
+  transform: translateX(100%);
+}
+
+.btn span { position: relative; }
+
+/* ===========================================================
+   TERMINAL SECTION
+=========================================================== */
+.terminal-wrapper {
+  height: 440px;
+  background: linear-gradient(to top, #000, #090915);
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.terminal {
+  height: 100%;
+  padding: 3rem 5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  color: #00ff9d;
+  line-height: 2.1;
+}
+
+.line {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s forwards;
+}
+
+.cursor {
+  width: 12px;
+  height: 1.4em;
+  background: var(--primary);
+  display: inline-block;
+  animation: blink 1s infinite;
+}
+
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes blink { 0%,50% { opacity:1; } 51%,100% { opacity:0; } }
+</style>
+</head>
+
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow-orb"></div>
+
+<div class="holo-globe">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div>
+</div>
+
+<div class="hero">
+  <h1>BRIDGE<br>AI OS</h1>
+  <p class="tagline">The first operating system that turns your idle computer into a decentralized AI income node — paying you in real time.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="nodes">1,847,291</div><div>Active Nodes</div></div>
+    <div class="stat"><div class="num" id="earnings">$128.4M</div><div>Total Paid Out</div></div>
+    <div class="stat"><div class="num" id="power">8.3 EH/s</div><div>Compute Power</div></div>
+  </div>
+
+  <button class="btn" onclick="alert('Installer releases December 2025 — Join early access: bridgeai@proton.me')">
+    <span>INSTALL FREE — 8 SECONDS</span>
+  </button>
+</div>
+
+<div class="terminal-wrapper">
+  <div class="terminal" id="terminal"></div>
+</div>
+
+<script>
+// ===========================================================
+//  LIVE TERMINAL FEED
+// ===========================================================
+const terminal = document.getElementById('terminal');
+const feed = [
+  "[+] Node 0xa7f3... joined — São Paulo — RTX 4090",
+  "[+] $847.21 distributed to 4,291 nodes this minute",
+  "[+] AI job completed — earned $129.44 (SDXL inference)",
+  "[+] Cluster online — 127 nodes — Cape Town",
+  "[+] User 0x3e9b... reached $10,000 lifetime rewards",
+  "[+] Network: 1,847,291 nodes — 8.3 EH/s",
+  "[+] Agent AlphaTrader executed 43 trades — +$2,381",
+  "[+] Node in Thailand earning $47/day while owner sleeps",
+  "[+] Bridge OS v3.0 beta opens in 72 hours...",
+  "[+] Rewards pool: $9.4M and rising..."
+];
+
+let idx = 0;
+function addLine() {
+  const line = document.createElement("div");
+  line.className = "line";
+  line.innerHTML = feed[idx % feed.length] + ' <span class="cursor"></span>';
+  idx++;
+  terminal.prepend(line);
+  if (terminal.children.length > 22) terminal.removeChild(terminal.lastChild);
+}
+setInterval(addLine, 2400);
+addLine();
+
+// ===========================================================
+//  COUNTERS (SIMULATED LIVE DATA)
+// ===========================================================
+let nodes = 1847291, earnings = 128400000;
+
+setInterval(() => {
+  nodes += Math.floor(Math.random() * 3900 + 1500);
+  earnings += Math.floor(Math.random() * 480000 + 120000);
+  document.getElementById('nodes').textContent = nodes.toLocaleString();
+  document.getElementById('earnings').textContent = '$' + (earnings/1000000).toFixed(1) + 'M';
+}, 100);
+</script>
+
+</body>
+</html>

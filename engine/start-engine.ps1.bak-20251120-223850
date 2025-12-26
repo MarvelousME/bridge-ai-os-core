@@ -1,0 +1,11 @@
+﻿Import-Module "C:\BRIDGE_AI_OS\engine\engine.psm1" -Force
+Write-Host "[ENGINE] Starting BRIDGE AI OS engine..." -ForegroundColor Cyan
+
+$mods = Get-Modules
+foreach ($m in $mods) {
+    try {
+        Start-Module -Name $m.Name
+    } catch { Write-Host "Failed to start module: $($m.Name)" -ForegroundColor Red }
+}
+
+Write-Host "[ENGINE] All modules attempted." -ForegroundColor Green

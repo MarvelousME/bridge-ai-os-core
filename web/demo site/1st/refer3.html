@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Refer & Earn $10,000+/month</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --primary: #00ffff;
+    --accent: #ff00ff;
+    --green: #00ff9d;
+    --glass: rgba(10,10,40,0.78);
+    --border: rgba(0,255,255,0.4);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #000;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100dvh;
+    background: radial-gradient(circle at 20% 20%, #220044 0%, #000 70%);
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+
+  header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+  }
+  .logo {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--green);
+    color: #000;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: rgba(0,255,255,0.1);
+    border-radius: 24px;
+    margin-bottom: 3rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    background: linear-gradient(90deg, #00ffff, #ff00ff, #00ff00);
+    -webkit-background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .referral-box {
+    backdrop-filter: blur(30px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(0,255,255,0.2);
+  }
+  .ref-link {
+    background: #000000cc;
+    padding: 1.4rem;
+    border-radius: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.4rem;
+    margin: 2rem 0;
+    word-break: break-all;
+    border: 1px dashed var(--primary);
+    color: var(--primary);
+  }
+  .copy-btn {
+    padding: 1rem 3rem;
+    font-size: 1.4rem;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    color: #000;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    margin: 1rem;
+    transition: all 0.3s;
+  }
+  .copy-btn:hover { transform: scale(1.08); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin: 4rem 0;
+  }
+  .stat-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--green), #00ff00);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .tiers {
+    margin: 5rem 0;
+  }
+  .tier {
+    backdrop-filter: blur(20px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transition: 0.4s;
+  }
+  .tier:hover { transform: 0 0 60px rgba(255,0,255,0.3); }
+  .tier-icon {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 0 20px currentColor);
+  }
+  .tier-title {
+    font-size: 1.8rem;
+    color: var(--primary);
+  }
+  .bonus {
+    margin-left: auto;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .terminal {
+    margin: 4rem 0;
+    background: #000000ee;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    max-height: 300px;
+    overflow-y: auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="badge">REFERRAL LEADERBOARD #1 THIS WEEK</div>
+  </header>
+
+  <div class="hero">
+    <h1>Earn $10,000+/month<br>Just By Sharing</h1>
+    <p style="font-size:1.6rem; opacity:0.9;">
+      You get <strong>20% lifetime</strong> of everything your referrals earn — paid instantly.
+    </p>
+  </div>
+
+  <div class="referral-box">
+    <h2 style="font-size:2rem; margin-bottom:1rem;">Your Referral Link</h2>
+    <div class="ref-link" id="refLink">https://bridgeai.to/ref/9f4a2b8e1</div>
+    <button class="copy-btn" onclick="copyLink()">COPY LINK</button>
+    <button class="copy-btn" onclick="shareTwitter()">SHARE ON X/TWITTER</button>
+    <p style="margin-top:2rem; font-size:1.3rem;">
+      <strong>127 people</strong> joined using your link • <strong>$2,847.41</strong> earned this month
+    </p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num" id="refs">127</div>
+      <div>Total Referrals</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$2,847</div>
+      <div>Earned This Month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$9,421</div>
+      <div>Lifetime Earnings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">#3</div>
+      <div>Global Rank</div>
+    </div>
+  </div>
+
+  <h2 style="font-size:2.6rem; text-align:center; margin:4rem 0 2rem;">
+    Referral Tiers (Lifetime)
+  </h2>
+
+  <div class="tiers">
+    <div class="tier">
+      <div class="tier-icon">Bronze Medal</div>
+      <div>
+        <div class="tier-title">10 referrals</div>
+        <div>Unlock 25% commission</div>
+      </div>
+      <div class="bonus">+5%</div>
+    </div>
+    <div class="tier">
+      <div class="tier-icon">Silver Medal</div>
+      <div>
+        <div class="tier-title">50 referrals</div>
+        <div>30% commission + weekly airdrop</div>
+      </div>
+      <div class="bonus">+10%</div>
+    </div>
+    <div class="tier">
+      <div class="tier-icon">Gold Medal</div>
+      <div>
+        <div class="tier-title">200 referrals</div>
+        <div>40% commission + Tesla Model Y raffle</div>
+      </div>
+      <div class="bonus">+20%</div>
+    </div>
+    <div class="tier">
+      <div class="tier-icon">Diamond</div>
+      <div>
+        <div class="tier-title">1,000 referrals</div>
+        <div>50% commission + $100K bonus</div>
+      </div>
+      <div class="bonus">+30%</div>
+    </div>
+  </div>
+
+  <div class="terminal" id="terminal">
+    <div>Referral bonus — @crypto_whale joined — +$41.20</div>
+    <div>User from Dubai installed via your link — +$0.94/day forever</div>
+    <div>Tier upgrade: You reached Silver — +10% bonus activated</div>
+    <div>Weekly airdrop claimed — +$420</div>
+  </div>
+
+</div>
+
+<script>
+// Fake dynamic stats
+setInterval(() => {
+  let refs = parseInt(document.querySelector('#refs').textContent);
+  if (Math.random() > 0.7) {
+    refs++;
+    document.querySelector('#refs').textContent = refs;
+    addLog(`New referral joined — +$0.47/day forever`);
+  }
+}, 8000);
+
+function copyLink() {
+  navigator.clipboard.writeText('https://bridgeai.to/ref/9f4a2b8e1');
+  alert("Link copied! Share it and start earning 20% lifetime");
+}
+
+function shareTwitter() {
+  const text = "I'm earning passive income 24/7 with @bridgeaios — my PC makes money while I sleep. Join free (8 seconds): https://bridgeai.to/ref/9f4a2b8e1";
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`);
+}
+
+function addLog(msg) {
+  const line = document.createElement('div');
+  line.textContent = msg;
+  document.getElementById('terminal').appendChild(line);
+  document.getElementById('terminal').scrollTop = document.getElementById('terminal').scrollHeight;
+}
+
+// Auto activity
+setInterval(() => {
+  const msgs = [
+    "Referral bonus — +$27.10",
+    "New user from Germany — +$1.20/day",
+    "Referral bonus — +$112.40",
+    "You just hit 128 referrals!"
+  ];
+  addLog(msgs[Math.floor(Math.random()*msgs.length)]);
+}, 12000);
+</script>
+</body>
+</html>

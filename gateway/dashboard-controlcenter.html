@@ -1,0 +1,214 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BRIDGE AI • CONTROL CENTER</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;background:#07101a;color:#dceefb;margin:0;padding:18px}
+    h1{margin:0 0 12px;color:#00eaff}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:#071926;padding:12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);min-width:240px;flex:1}
+    .tile{font-size:26px;font-weight:700}
+    .ok{color:#4edc8a} .warn{color:#ffd166} .err{color:#ff6b6b}
+    button{background:#093;margin:6px;padding:8px;border-radius:6px;border:0;color:#012;width:100%}
+    pre{background:#010b0f;padding:8px;border-radius:6px;overflow:auto;max-height:300px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+    .agent{padding:8px;border-radius:6px;background:#04131a}
+  </style>
+</head>
+<body>
+  <h1>BRIDGE AI — CONTROL CENTER</h1>
+
+  <div class="row">
+    <div class="card" style="max-width:320px">
+      <div>Command Server</div>
+      <div id="server" class="tile">—</div>
+      <div style="margin-top:8px">
+        <button onclick="doCmd('route-test')">Route Test</button>
+        <button onclick="doCmd('status')">Gateway Status</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>AI Bot Grid</div>
+      <div id="agentsGrid" style="margin-top:8px" class="grid">Loading…</div>
+      <div style="margin-top:8px;color:#9cc">Auto-heal alerts: <span id="autheal">—</span></div>
+    </div>
+
+    <div class="card">
+      <div>Live CPU</div>
+      <div id="cpu" class="tile">—%</div>
+      <div style="margin-top:8px">Memory: <span id="mem">—%</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">Process Tree</h3>
+  <div class="card"><pre id="proctree">Loading process tree…</pre></div>
+
+  <h3 style="margin-top:18px">Realtime Event Console</h3>
+  <div class="card"><pre id="events">Connecting…</pre></div>
+
+  <h3 style="margin-top:18px">OpenAI API Monitor</h3>
+  <div class="card">
+    <pre id="openai">Loading openai usage…</pre>
+  </div>
+
+  <h3 style="margin-top:18px">Agent Chat Terminal</h3>
+  <div class="card">
+    <div style="display:flex;gap:8px">
+      <input id="chatFrom" placeholder="from" style="flex:1;padding:6px"/>
+      <input id="chatText" placeholder="message" style="flex:3;padding:6px"/>
+      <button onclick="sendChat()">Send</button>
+    </div>
+    <pre id="chatlog">Connecting chat…</pre>
+  </div>
+
+<script>
+const base = location.protocol + "//127.0.0.1:8081";
+
+// SSE metrics
+let es;
+function startSSE(){
+  try {
+    if (es) es.close();
+    es = new EventSource(base + "/stream");
+    es.onopen = () => { document.getElementById("server").innerText = "ONLINE"; }
+    es.onerror = () => { document.getElementById("server").innerText = "OFFLINE"; }
+    es.onmessage = (ev) => {
+      try {
+        const d = JSON.parse(ev.data);
+        document.getElementById("cpu").innerText = (d.cpuPercent ?? d.cpu ?? "-") + "%";
+        document.getElementById("mem").innerText = (d.memPercent ?? d.mem ?? "-") + "%";
+        updateProcesses(d.processes || []);
+      } catch(e){}
+    }
+  } catch(e){}
+}
+startSSE();
+
+// SSE events
+let esEvents = new EventSource(base + "/events");
+esEvents.onmessage = (ev) => {
+  try {
+    const arr = JSON.parse(ev.data);
+    const el = document.getElementById("events");
+    el.innerText = (arr.ts + " — " + arr.msg + "\n") + el.innerText;
+  } catch(e){}
+}
+
+// SSE chat stream
+let esChat = new EventSource(base + "/chat-stream");
+esChat.onmessage = (ev) => {
+  try {
+    const obj = JSON.parse(ev.data);
+    const el = document.getElementById("chatlog");
+    el.innerText = (obj.ts + " [" + (obj.from||"agent") + "]: " + obj.msg + "\n") + el.innerText;
+  } catch(e){}
+}
+
+function updateProcesses(list){
+  const tbody = list || [];
+  // nothing fancy: show top 10
+  let s = "";
+  for (let i=0;i< Math.min(10, tbody.length); i++){
+    const p = tbody[i];
+    s += `${p.pid}\t${p.name}\tCPU:${p.cpu}\tMB:${p.memMb}\n`;
+  }
+  document.getElementById("proctree").innerText = s || "No process data";
+}
+
+async function fetchJSON(url){
+  try {
+    let r = await fetch(url);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch(e){ return null; }
+}
+
+async function refreshAgents(){
+  // primary: unified agents-state.json
+  try {
+    const r = await fetch("/gateway/agents-state.json");
+    if (r.ok){
+      const txt = await r.text();
+      let obj = {};
+      try { obj = JSON.parse(txt); } catch(e){ obj = {}; }
+      renderAgents(obj);
+      // auto-heal display
+      const ah = (obj.autheal && obj.autheal.alerts && obj.autheal.alerts.length) ? obj.autheal.alerts.join("; ") : "OK";
+      document.getElementById("autheal").innerText = ah;
+    }
+  } catch(e){}
+}
+
+function renderAgents(obj){
+  const grid = document.getElementById("agentsGrid");
+  grid.innerHTML = "";
+  // commander
+  if (obj.commander){
+    const c = obj.commander;
+    const div = document.createElement("div"); div.className="agent";
+    div.innerHTML = `<b>Commander</b>\n${c.id||""}\nStatus: <span class="${c.status==='online'?'ok':c.status==='degraded'?'warn':'err'}">${c.status}</span>\nCPU:${c.cpu} Tasks:${c.tasks}`;
+    grid.appendChild(div);
+  }
+  // bossbots
+  if (Array.isArray(obj.bossbots)){
+    obj.bossbots.forEach(b=>{
+      const div = document.createElement("div"); div.className="agent";
+      div.innerHTML = `<b>Boss</b>\n${b.id||""}\nStatus:${b.status}\nCPU:${b.cpu}`;
+      grid.appendChild(div);
+    })
+  }
+  // workerbots
+  if (Array.isArray(obj.workerbots)){
+    obj.workerbots.forEach(w=>{
+      const div = document.createElement("div"); div.className="agent";
+      div.innerHTML = `<b>Worker</b>\n${w.id||""}\nStatus:${w.status}\nTasks:${w.tasks}`;
+      grid.appendChild(div);
+    })
+  }
+  // api agents
+  if (Array.isArray(obj.api_agents)){
+    obj.api_agents.forEach(a=>{
+      const div = document.createElement("div"); div.className="agent";
+      div.innerHTML = `<b>API</b>\n${a.id||""}\nCalls:${a.calls||0}\nTokens:${a.tokens||0}`;
+      grid.appendChild(div);
+    })
+  }
+}
+
+async function doCmd(cmd){
+  try {
+    const r = await fetch(base + "/?cmd=" + encodeURIComponent(cmd));
+    const j = await r.json();
+    // push to events viewer
+    fetch(base + "/?cmd=status"); // quick poke
+    alert(JSON.stringify(j).slice(0,400));
+    // update agents and fw tile
+    await refreshAgents();
+  } catch(e){
+    alert("Request failed: " + e.message);
+  }
+}
+
+async function pollOpenAI(){
+  const j = await fetchJSON(base + "/?cmd=openai-usage");
+  if (j && j.ok && j.data){
+    document.getElementById("openai").innerText = JSON.stringify(j.data, null, 2);
+  }
+}
+
+async function sendChat(){
+  const from = document.getElementById("chatFrom").value || "web";
+  const text = document.getElementById("chatText").value || "";
+  await fetch(base + "/chat-send", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({from:from, text:text})});
+  document.getElementById("chatText").value = "";
+}
+
+setInterval(refreshAgents, 2000);
+setInterval(pollOpenAI, 5000);
+refreshAgents();
+pollOpenAI();
+</script>
+</body>
+</html>

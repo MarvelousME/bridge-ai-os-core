@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Analytics Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   THEME
+=========================================================== */
+:root {
+  --bg: #000;
+  --primary: #00fff2;
+  --accent: #ff00f7;
+  --green: #00ff9d;
+  --yellow: #ffe14a;
+  --glass: rgba(10,10,35,0.8);
+  --border: rgba(0,255,255,0.35);
+  --purple: #b000ff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ===========================================================
+   BACKGROUND FX
+=========================================================== */
+.bg-orb {
+  position:fixed;
+  width:1200px;
+  height:1200px;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, var(--primary) 0%, transparent 65%);
+  filter:blur(180px);
+  opacity:0.12;
+  animation:pulse 8s infinite alternate ease-in-out;
+  z-index:0;
+}
+@keyframes pulse {
+  0%   { transform:translate(-50%,-50%) scale(0.9); opacity:0.10; }
+  100% { transform:translate(-50%,-50%) scale(1.2); opacity:0.18; }
+}
+
+.grid-bg {
+  position:fixed;
+  inset:0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px);
+  opacity:0.11;
+  z-index:0;
+}
+
+/* HOLOGRAM GLOBE */
+.hologram {
+  position:fixed;
+  width:700px;
+  height:700px;
+  top:45%; left:50%;
+  transform:translate(-50%, -50%) rotateX(65deg);
+  animation:rotate 30s linear infinite;
+  opacity:0.10;
+  z-index:0;
+}
+.ring {
+  position:absolute;
+  width:100%; height:100%;
+  border:1px solid var(--primary);
+  border-radius:50%;
+}
+.ring:nth-child(2) { transform:rotateY(30deg); }
+.ring:nth-child(3) { transform:rotateY(60deg); }
+.ring:nth-child(4) { transform:rotateY(90deg); }
+.ring:nth-child(5) { transform:rotateY(120deg); }
+.ring:nth-child(6) { transform:rotateY(150deg); }
+
+@keyframes rotate {
+  from { transform:translate(-50%,-50%) rotateX(65deg) rotateZ(0deg); }
+  to   { transform:translate(-50%,-50%) rotateX(65deg) rotateZ(360deg); }
+}
+
+/* ===========================================================
+   HEADER
+=========================================================== */
+.container {
+  max-width:1500px;
+  margin:0 auto;
+  padding:2rem 1.5rem;
+  position:relative;
+  z-index:5;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.6rem 2.4rem;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:22px;
+  backdrop-filter:blur(25px);
+  box-shadow:0 0 60px rgba(0,255,255,0.15);
+  margin-bottom:2.5rem;
+}
+
+.logo {
+  font-size:2.8rem;
+  font-weight:700;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.live {
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  font-family:'JetBrains Mono';
+  color:var(--green);
+  font-size:1.15rem;
+}
+.dot {
+  width:12px; height:12px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 20px var(--green);
+  animation:blink 1.3s infinite;
+}
+@keyframes blink {
+  0%,50% { opacity:1; }
+  50%,100% { opacity:0.4; }
+}
+
+/* ===========================================================
+   METRICS GRID
+=========================================================== */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+  gap:2rem;
+  margin-bottom:2.5rem;
+}
+
+.card {
+  background:var(--glass);
+  border:1px solid var(--border);
+  padding:2.2rem;
+  border-radius:22px;
+  backdrop-filter:blur(25px);
+  box-shadow:0 0 60px rgba(0,255,255,0.12);
+}
+
+.card-title {
+  font-size:1rem;
+  opacity:0.75;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:1.2rem;
+}
+
+.card-value {
+  font-size:3.8rem;
+  font-weight:700;
+  line-height:1;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* ===========================================================
+   CHART COMPONENT
+=========================================================== */
+.chart {
+  height:240px;
+  background:rgba(0,255,255,0.05);
+  border-radius:16px;
+  position:relative;
+  overflow:hidden;
+}
+
+.bar {
+  position:absolute;
+  bottom:0;
+  width:12%;
+  background:linear-gradient(to top,var(--primary),var(--accent));
+  opacity:0.9;
+  animation:grow 2s ease forwards;
+}
+.bar-label {
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:0.9rem;
+  font-family:'JetBrains Mono';
+}
+
+@keyframes grow {
+  from { height:0; }
+  to { height:var(--height); }
+}
+
+/* ===========================================================
+   TERMINAL
+=========================================================== */
+.terminal {
+  margin-top:2.5rem;
+  background:#000d;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:2rem;
+  height:340px;
+  overflow-y:auto;
+  color:var(--green);
+  font-family:'JetBrains Mono';
+  line-height:1.8;
+  box-shadow:0 0 60px rgba(0,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-orb"></div>
+<div class="grid-bg"></div>
+
+<div class="hologram">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+</div>
+
+<div class="container">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="live"><div class="dot"></div>LIVE GLOBAL ANALYTICS</div>
+  </header>
+
+  <!-- METRICS GRID -->
+  <div class="grid">
+    <div class="card"><div class="card-title">Total Nodes</div><div class="card-value" id="nodes">1,847,291</div></div>
+    <div class="card"><div class="card-title">Network Hashrate</div><div class="card-value" id="hash">8.31 EH/s</div></div>
+    <div class="card"><div class="card-title">Total Paid Out</div><div class="card-value">$128.4M</div></div>
+    <div class="card"><div class="card-title">Active Users</div><div class="card-value" id="users">1,284,102</div></div>
+    <div class="card"><div class="card-title">Avg Daily Earnings</div><div class="card-value">$41.20</div></div>
+    <div class="card"><div class="card-title">Uptime</div><div class="card-value">99.98%</div></div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Weekly Earnings</div>
+      <div class="chart" id="weekChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">New Nodes Per Hour</div>
+      <div class="chart" id="hourChart"></div>
+    </div>
+  </div>
+
+  <!-- NODE PERFORMANCE -->
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Top Countries</div>
+      <div style="margin-top:1.4rem;">
+        <div style="display:flex;justify-content:space-between;margin:.9rem 0;"><span>USA</span><span style="color:var(--green);">387K</span></div>
+        <div style="display:flex;justify-content:space-between;margin:.9rem 0;"><span>Germany</span><span style="color:var(--green);">214K</span></div>
+        <div style="display:flex;justify-content:space-between;margin:.9rem 0;"><span>Nigeria</span><span style="color:var(--yellow);">189K</span></div>
+        <div style="display:flex;justify-content:space-between;margin:.9rem 0;"><span>India</span><span style="color:var(--primary);">176K</span></div>
+        <div style="display:flex;justify-content:space-between;margin:.9rem 0;"><span>Brazil</span><span style="color:var(--accent);">142K</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Your Node Performance</div>
+      <div style="font-size:2.6rem;color:var(--green);margin:2rem 0;">
+        $1,847.22 <span style="font-size:1.2rem;">this month</span>
+      </div>
+      <div style="font-family:'JetBrains Mono';color:var(--primary);">
+        Rank: <strong>#12,847</strong> • Tier: Diamond • GPU: RTX 4090
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal" id="terminal">
+    <div>Node 0x8f1b… joined from Lagos — +47 nodes</div>
+    <div>Cluster activated — São Paulo (127 new)</div>
+    <div>Total payout milestone passed — $128.4M</div>
+    <div>New hashrate peak — 8.31 EH/s</div>
+    <div>User in Kenya hit $10K lifetime earnings</div>
+  </div>
+
+</div>
+
+<script>
+// COUNTERS
+setInterval(() => {
+  if(Math.random() > 0.5){
+    let nodes = parseInt(document.getElementById('nodes').textContent.replace(/,/g,''));
+    nodes += Math.floor(Math.random()*4500 + 1800);
+    document.getElementById('nodes').textContent = nodes.toLocaleString();
+  }
+
+  if(Math.random() > 0.6){
+    let h = parseFloat(document.getElementById('hash').textContent);
+    h += 0.01;
+    document.getElementById('hash').textContent = h.toFixed(2) + ' EH/s';
+  }
+}, 3500);
+
+// BAR CHART GENERATOR
+function chart(id, values, labels) {
+  const chart = document.getElementById(id);
+  chart.innerHTML = '';
+  values.forEach((val, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.left = `${i * 14 + 4}%`;
+    bar.style.setProperty('--height', val + '%');
+    bar.style.animationDelay = `${i * 0.18}s`;
+
+    const label = document.createElement('div');
+    label.className = 'bar-label';
+    label.textContent = labels[i];
+
+    bar.appendChild(label);
+    chart.appendChild(bar);
+  });
+}
+chart('weekChart', [45, 60, 75, 88, 97, 82, 99], ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
+chart('hourChart', [63,72,84,89,94,97,92,87,82,78,75,80], ['1','2','3','4','5','6','7','8','9','10','11','12']);
+
+// TERMINAL FEED
+const logMessages = [
+  "New cluster online — Cape Town (91 nodes)",
+  "Compute job payout — +$421,090 distributed",
+  "Hashrate breaks record — 8.33 EH/s",
+  "Nearing 1.85M nodes worldwide",
+  "New power user in Vietnam — $74/day",
+  "Arbitrage agent executed $1.9M volume"
+];
+let idx = 0;
+
+setInterval(() => {
+  const term = document.getElementById('terminal');
+  const line = document.createElement('div');
+  line.textContent = logMessages[idx % logMessages.length];
+  term.appendChild(line);
+  term.scrollTop = term.scrollHeight;
+  idx++;
+}, 5500);
+</script>
+
+</body>
+</html>

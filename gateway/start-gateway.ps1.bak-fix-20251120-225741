@@ -1,0 +1,165 @@
+﻿# start-gateway.ps1 - Minimal PowerShell HttpListener with token auth, rate-limit, anti-replay
+param([int]$Port = 8080)
+
+$configFile = "C:\BRIDGE_AI_OS\gateway\gateway.json"
+if (-not (Test-Path $configFile)) { Write-Host "[GATEWAY] missing config: $configFile"; exit 1 }
+$config = Get-Content -Raw $configFile | ConvertFrom-Json
+
+# settings
+$port = if ($PSBoundParameters.ContainsKey('Port')) { $Port } else { [int](Get-Content -Raw "C:\BRIDGE_AI_OS\gateway\gateway.json" | ConvertFrom-Json).port }
+$authToken = $config.auth_token
+$rateLimitPerMin = [int]$config.rate_limit_per_min
+$replayWindow = [int]$config.replay_window_seconds
+$logFile = $config.log_path
+
+# simple in-memory rate limiter and replay cache
+$rateMap = @{}
+$replaySeen = @{}
+
+function Log($m) {
+    $line = ("[{0}] {1}" -f (Get-Date -Format "s"), $m)
+    Add-Content -Path $logFile -Value $line
+    Write-Host $line
+}
+
+# create listener
+$prefix = "http://+:$port/"
+$listener = New-Object System.Net.HttpListener
+$listener.Prefixes.Add($prefix)
+$listener.Start()
+Log("[GATEWAY] Listening on $prefix")
+
+# graceful stop token (file-based)
+$stopFile = "C:\BRIDGE_AI_OS\gateway\stop-gateway.flag"
+
+while ($listener.IsListening) {
+    if (Test-Path $stopFile) {
+        Log("[GATEWAY] Stop flag detected, shutting down.")
+        Remove-Item $stopFile -ErrorAction SilentlyContinue
+        break
+    }
+
+    $context = $null
+    try {
+        $async = $listener.BeginGetContext($null,$null)
+        $wait = $async.AsyncWaitHandle.WaitOne(1000)
+        if (-not $wait) { continue }
+        $context = $listener.EndGetContext($async)
+    } catch {
+        Start-Sleep -Milliseconds 200
+        continue
+    }
+
+    Start-Job -ArgumentList $context -ScriptBlock {
+        param($ctx)
+        try {
+            $req = $ctx.Request
+            $remote = $req.RemoteEndPoint.Address.ToString()
+            $path = $req.RawUrl
+            # read gateway config each request (lightweight)
+            $cfg = (Get-Content -Raw "C:\BRIDGE_AI_OS\gateway\gateway.json" | ConvertFrom-Json)
+            $logFile = $cfg.log_path
+            # header checks: Authorization: Bearer <token>, X-Nonce, X-Timestamp
+            $auth = $req.Headers["Authorization"]
+            $nonce = $req.Headers["X-Nonce"]
+            $ts = $req.Headers["X-Timestamp"]
+            $now = [DateTime]::UtcNow
+            $ok = $false
+
+            # Token check
+            if ($auth -and $auth.StartsWith("Bearer ")) {
+                $tok = $auth.Substring(7)
+                if ($tok -eq $cfg.auth_token) { $ok = $true }
+            }
+
+            # Anti-replay: timestamp within window and nonce uniqueness
+            if ($ok -and $ts -and $nonce) {
+                $parsed = $null
+                try { $parsed = [DateTime]::Parse($ts) } catch { $parsed = $null }
+                if ($parsed) {
+                    $age = ($now - $parsed.ToUniversalTime()).TotalSeconds
+                    if ($age -gt $cfg.replay_window_seconds -or $age -lt -5) { $ok = $false; Add-Content -Path $logFile -Value ("[{0}] REPLAY_FAIL: {1} ts-age={2}" -f (Get-Date -Format "s"), $remote, $age) }
+                    else {
+                        # nonce uniqueness: per-process file-backed simple cache (rolling)
+                        $nrfile = "C:\BRIDGE_AI_OS\gateway\nonces.json"
+                        if (-not (Test-Path $nrfile)) { "[]" | Set-Content -Path $nrfile }
+                        $arr = Get-Content -Raw $nrfile | ConvertFrom-Json
+                        if ($arr -contains $nonce) { $ok = $false; Add-Content -Path $logFile -Value ("[{0}] NONCE_REPLAY: {1} nonce={2}" -f (Get-Date -Format "s"), $remote, $nonce) }
+                        else {
+                            $arr += $nonce
+                            # keep only last 1000
+                            if ($arr.Count -gt 1000) { $arr = $arr[-1000..-1] }
+                            ($arr | ConvertTo-Json) | Set-Content -Path $nrfile
+                        }
+                    }
+                } else { $ok = $false; Add-Content -Path $logFile -Value ("[{0}] TS_PARSE_FAIL: {1} ts={2}" -f (Get-Date -Format "s"), $remote, $ts) }
+            }
+
+            # rate-limiter (per-IP per-minute)
+            $ratemapFile = "C:\BRIDGE_AI_OS\gateway\ratemap.json"
+            if (-not (Test-Path $ratemapFile)) { "{}" | Set-Content -Path $ratemapFile }
+            $rm = Get-Content -Raw $ratemapFile | ConvertFrom-Json
+            if (-not $rm.ContainsKey($remote)) { $rm[$remote] = @{} }
+            $entry = $rm[$remote]
+            $minNow = (Get-Date).ToString("yyyy-MM-ddTHH:mm")
+            if ($entry.timestamp -ne $minNow) {
+                $entry.timestamp = $minNow
+                $entry.count = 0
+            }
+            $entry.count = $entry.count + 1
+            $rm[$remote] = $entry
+            ($rm | ConvertTo-Json) | Set-Content -Path $ratemapFile
+
+            if ($entry.count -gt $cfg.rate_limit_per_min) {
+                # rate limited
+                $ctx.Response.StatusCode = 429
+                $body = "Rate limit exceeded"
+                $buf = [System.Text.Encoding]::UTF8.GetBytes($body)
+                $ctx.Response.OutputStream.Write($buf,0,$buf.Length)
+                $ctx.Response.Close()
+                Add-Content -Path $logFile -Value ("[{0}] RATE_LIMIT: {1} count={2}" -f (Get-Date -Format "s"), $remote, $entry.count)
+                return
+            }
+
+            if (-not $ok) {
+                $ctx.Response.StatusCode = 401
+                $body = "Unauthorized"
+                $buf = [System.Text.Encoding]::UTF8.GetBytes($body)
+                $ctx.Response.OutputStream.Write($buf,0,$buf.Length)
+                $ctx.Response.Close()
+                Add-Content -Path $logFile -Value ("[{0}] UNAUTH: {1} path={2}" -f (Get-Date -Format "s"), $remote, $path)
+                return
+            }
+
+            # simple routing: /health returns engine health proxy, /proxy?m=ModuleName starts module
+            if ($req.RawUrl -like "/health*" ) {
+                $resp = "{}"
+                $hf = "C:\BRIDGE_AI_OS\engine\logs\engine-state.json"
+                if (Test-Path $hf) { $resp = Get-Content -Raw $hf }
+                $ctx.Response.StatusCode = 200
+                $bytes = [System.Text.Encoding]::UTF8.GetBytes($resp)
+                $ctx.Response.OutputStream.Write($bytes,0,$bytes.Length)
+                $ctx.Response.Close()
+                Add-Content -Path $logFile -Value ("[{0}] HEALTH_REQ: {1}" -f (Get-Date -Format "s"), $remote)
+                return
+            }
+
+            # default
+            $ctx.Response.StatusCode = 200
+            $body = "BRIDGE AI GATEWAY: OK"
+            $buf = [System.Text.Encoding]::UTF8.GetBytes($body)
+            $ctx.Response.OutputStream.Write($buf,0,$buf.Length)
+            $ctx.Response.Close()
+            Add-Content -Path $logFile -Value ("[{0}] REQ_OK: {1} path={2}" -f (Get-Date -Format "s"), $remote, $path)
+        } catch {
+            # best-effort close
+            try { $ctx.Response.StatusCode = 500; $ctx.Response.Close() } catch {}
+            Add-Content -Path "C:\BRIDGE_AI_OS\gateway\logs\gateway.log" -Value ("[{0}] JOB_ERR: {1}" -f (Get-Date -Format "s"), $_)
+        }
+    } | Out-Null
+}
+
+# stop listener
+try { $listener.Stop(); $listener.Close() } catch {}
+Write-Host "[GATEWAY] Shutdown complete."
+

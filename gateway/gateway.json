@@ -1,0 +1,7 @@
+﻿{
+    "port":  7777,
+    "auth_token":  "BRIDGE_SECRET_TOKEN_REPLACE_ME",
+    "rate_limit_per_min":  120,
+    "log_path":  "C:\\BRIDGE_AI_OS\\gateway\\logs\\gateway.log",
+    "replay_window_seconds":  60
+}

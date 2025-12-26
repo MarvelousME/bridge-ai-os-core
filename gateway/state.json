@@ -1,0 +1,13 @@
+{
+    "auto_restart":  true,
+    "pro_metrics":  false,
+    "minimal_ui":  false,
+    "detail":  "Not Found",
+    "modules":  {
+                    "FirewallAgents":  {
+                                           "status":  "starting",
+                                           "pid":  0,
+                                           "lastStart":  "2025-11-21T08:49:25"
+                                       }
+                }
+}

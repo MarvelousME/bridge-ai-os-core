@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI • Learn or Enjoy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0a0a0a;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    header {
+        padding: 20px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        background: #111;
+        border-bottom: 2px solid #333;
+    }
+
+    .container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .card {
+        width: 280px;
+        height: 320px;
+        background: #111;
+        border: 2px solid #444;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        border-color: #0ff;
+        box-shadow: 0 0 20px #0ff;
+    }
+
+    .title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .desc {
+        opacity: 0.8;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 10px;
+        border: none;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        background: #0ff;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+
+    footer {
+        padding: 10px;
+        text-align: center;
+        background: #111;
+        border-top: 2px solid #333;
+        font-size: 14px;
+        opacity: 0.6;
+    }
+</style>
+
+</head>
+<body>
+
+<header>BRIDGE AI • Learn or Enjoy</header>
+
+<div class="container">
+
+    <div class="card">
+        <div>
+            <div class="title">📘 Learn Mode</div>
+            <div class="desc">
+                Explore tutorials, tools, knowledge modules, and skills to grow your mind and future.
+            </div>
+        </div>
+        <button onclick="alert('Learn Mode Coming Soon!')">Start Learning</button>
+    </div>
+
+    <div class="card">
+        <div>
+            <div class="title">🎮 Enjoy Mode</div>
+            <div class="desc">
+                Relax, play, explore interactive experiences, or unwind with Bridge AI entertainment.
+            </div>
+        </div>
+        <button onclick="alert('Enjoy Mode Coming Soon!')">Start Enjoying</button>
+    </div>
+
+</div>
+
+<footer>© 2025 BRIDGE AI OS — Empowering Minds.</footer>
+
+</body>
+</html>

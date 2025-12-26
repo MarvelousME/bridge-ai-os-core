@@ -1,0 +1,19 @@
+<!doctype html><html><body style="font-family:Arial;background:#111;color:#eee;padding:20px">
+<h1>Bridge AI OS — Supervisor</h1>
+<button onclick="copy('.\\supervisor.ps1 -Action start')">Start All</button>
+<button onclick="copy('.\\supervisor.ps1 -Action stop')">Stop All</button>
+<button onclick="copy('.\\supervisor.ps1 -Action monitor')">Monitor</button>
+<div id="mods"></div>
+<script>
+function copy(t){navigator.clipboard.writeText(t);alert('Copied: '+t)}
+async function load(){
+ let r=await fetch('/supervisor_status.json?t='+Date.now()).then(x=>x.json()).catch(()=>({modules:{}}))
+ let m=document.getElementById('mods'); m.innerHTML=''
+ for (let k in r.modules){
+   let s=r.modules[k]
+   m.innerHTML+=`<div><b>${k}</b> — ${s}</div>`
+ }
+}
+setInterval(load,3000); load()
+</script>
+</body></html>

@@ -1,0 +1,8 @@
+﻿{
+  "name": "FirewallAgents",
+  "description": "Supervisor-managed wrapper for firewall agent patrol (agent-patrol.ps1)",
+  "type": "security",
+  "version": "1.0.0",
+  "enabled": true,
+  "created": "' + (Get-Date).ToString("yyyy-MM-dd HH:mm:ss") + '"
+}

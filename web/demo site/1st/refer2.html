@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Affiliate Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --primary: #00ffff;
+    --accent: #ff00ff;
+    --green: #00ff9d;
+    --glass: rgba(10,10,45,0.78);
+    --border: rgba(0,255,255,0.4);
+    --purple: #9d00ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:#000;
+    color:white;
+    font-family:'Space Grotesk',sans-serif;
+    min-height:100dvh;
+    background:radial-gradient(circle at 10% 90%,#1a0044 0%,#000 60%);
+  }
+  .container{max-width:1300px;margin:0 auto;padding:1.5rem;}
+
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.5rem 2rem;
+    backdrop-filter:blur(20px);
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:20px;
+    margin-bottom:2rem;
+  }
+  .logo{font-size:2.4rem;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;color:transparent;}
+  .rank-badge{
+    background:var(--purple);color:#000;padding:0.7rem 1.4rem;border-radius:50px;font-weight:700;
+    box-shadow:0 0 40px rgba(157,0,255,0.4);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(minmax(360px,1fr)));
+    gap:1.8rem;
+    margin-bottom:2rem;
+  }
+  .card{
+    backdrop-filter:blur(30px);
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:2rem;
+    box-shadow:0 0 60px rgba(0,255,255,0.1);
+  }
+  .big-num{
+    font-size:4.2rem;
+    font-weight:700;
+    background:linear-gradient(90deg,var(--green),#00ff00);
+    -webkit-background-clip:text;
+    color:transparent;
+    line-height:1;
+  }
+  .label{font-size:1.1rem;opacity:0.8;margin-top:0.5rem;}
+
+  .ref-link{
+    background:#000000dd;
+    padding:1.2rem 1.6rem;
+    border-radius:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:1.3rem;
+    word-break:break-all;
+    border:2px dashed var(--primary);
+    margin:1.5rem 0;
+    text-align:center;
+    color:var(--primary);
+  }
+  .btn{
+    padding:1rem 2.5rem;
+    font-size:1.3rem;
+    font-weight:700;
+    background:linear-gradient(45deg,var(--primary),var(--accent));
+    color:#000;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  .btn:hover{transform:scale(1.07);}
+
+  .leaderboard{
+    margin-top:3rem;
+  }
+  .lb-header{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'JetBrains Mono',monospace;
+  }
+  th,td{
+    padding:1.2rem 1rem;
+    text-align:left;
+    border-bottom:1px solid rgba(0,255,255,0.15);
+  }
+  th{background:rgba(0,255,255,0.05);}
+  tr:hover{background:rgba(255,0,255,0.08);}
+
+  .you{
+    background:rgba(0,255,157,0.15)!important;
+    border-left:4px solid var(--green);
+    font-weight:600;
+  }
+
+  .terminal{
+    margin-top:3rem;
+    background:#000000ee;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:2rem;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--green);
+    max-height:320px;
+    overflow-y:auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="rank-badge">DIAMOND AFFILIATE • TOP 0.1%</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="big-num" id="totalEarned">$41,284.71</div>
+      <div class="label">Total Affiliate Earnings</div>
+    </div>
+    <div class="card">
+      <div class="big-num" id="thisMonth">$9,847.22</div>
+      <div class="label">Earned This Month</div>
+    </div>
+    <div class="card">
+      <div class="big-num" id="referrals">1,284</div>
+      <div class="label">Active Referrals</div>
+    </div>
+    <div class="card">
+      <div class="big-num" id="pending">$2,104.00</div>
+      <div class="label">Pending Withdrawal</div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <h2 style="font-size:2rem;margin-bottom:1rem;">Your Permanent Referral Link</h2>
+    <div class="ref-link" id="refLink">https://bridgeai.to/ref/9f4a2b8e1-diamond</div>
+    <button class="btn" onclick="copy()">COPY LINK</button>
+    <button class="btn" onclick="tweet()">SHARE ON X</button>
+    <p style="margin-top:1.5rem;font-size:1.4rem;">
+      You earn <strong>30% lifetime</strong> from every referral (Diamond tier)
+    </p>
+  </div>
+
+  <div class="leaderboard">
+    <div class="lb-header">
+      <h2>Live Leaderboard — Top 10 This Week</h2>
+      <div style="color:var(--green);font-size:1.3rem;">You are #3</div>
+    </div>
+    <table>
+      <tr><th>Rank</th><th>Affiliate</th><th>Referrals</th><th>Earned</th></tr>
+      <tr><td>1</td><td>@crypto_king</td><td>4,821</td><td>$94,281</td></tr>
+      <tr><td>2</td><td>@degenwhale</td><td>3,109</td><td>$67,442</td></tr>
+      <tr class="you"><td>3</td><td>YOU • 9f4a2b...</td><td>1,284</td><td>$41,284</td></tr>
+      <tr><td>4</td><td>@ai_maxi</td><td>1,102</td><td>$38,921</td></tr>
+      <tr><td>5</td><td>@nodefarmer</td><td>987</td><td>$34,105</td></tr>
+    </table>
+  </div>
+
+  <div class="terminal" id="terminal">
+    <div>Referral #1,284 just installed — +$18.40/day forever</div>
+    <div>@solana_dev joined via your link — +$94.20 this week</div>
+    <div>Diamond tier bonus claimed — +$5,000</div>
+    <div>New referral from Dubai — RTX 4090 node — +$127/day</div>
+    <div>Leaderboard update: You passed #4 — now #3</div>
+  </div>
+</div>
+
+<script>
+function copy(){navigator.clipboard.writeText('https://bridgeai.to/ref/9f4a2b8e1-diamond');alert("Link copied — start earning 30% lifetime!")}
+
+function tweet(){
+  const t="I'm making $9k+/month doing NOTHING with @bridgeaios affiliate program. My PC + referrals = passive income. Join free: https://bridgeai.to/ref/9f4a2b8e1-diamond";
+  open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(t)}`);
+}
+
+// Live counters
+setInterval(()=>{
+  if(Math.random()>0.6){
+    let n=parseFloat(document.getElementById('thisMonth').textContent.replace(/[^0-9.]/g,''));
+    n+=Math.random()*47+12;
+    document.getElementById('thisMonth').textContent='$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  if(Math.random()>0.85){
+    let r=parseInt(document.getElementById('referrals').textContent);
+    document.getElementById('referrals').textContent=++r;
+  }
+},6000);
+
+// Live terminal
+const logs=[
+  "New referral installed — +$41.80/day",
+  "Referral upgraded to Diamond — +$5,000 bonus",
+  "Weekly payout processed — +$2,847",
+  "You just hit 1,300 referrals!",
+  "User from Singapore joined — +$89/day"
+];
+let i=0;
+setInterval(()=>{
+  const line=document.createElement('div');
+  line.textContent=logs[i%logs.length];i++;
+  document.getElementById('terminal').appendChild(line);
+  document.getElementById('terminal').scrollTop=document.getElementById('terminal').scrollHeight;
+},7000);
+</script>
+</body>
+</html>

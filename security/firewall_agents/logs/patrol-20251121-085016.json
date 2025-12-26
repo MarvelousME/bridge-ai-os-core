@@ -1,0 +1,2206 @@
+﻿{
+    "suspicious":  [
+                       {
+                           "DisplayName":  "Remote Event Log Management (NP-In)",
+                           "Name":  "RemoteEventLogSvc-NP-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Scheduled Tasks Management (RPC)",
+                           "Name":  "RemoteTask-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Wi-Fi Direct Spooler Use (In)",
+                           "Name":  "WFDPRINT-SPOOL-In-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Collaboration Computer Name Registration Service (PNRP-In)",
+                           "Name":  "PNRPMNRS-PNRP-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Peer to Peer Collaboration Foundation (WSD-In)",
+                           "Name":  "Collab-P2PHost-WSD-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Event Log Management (RPC)",
+                           "Name":  "RemoteEventLogSvc-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - IPv6 (IPv6-In)",
+                           "Name":  "CoreNet-IPv6-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (LLMNR-UDP-In)",
+                           "Name":  "NETDIS-LLMNR-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Event Log Management (NP-In)",
+                           "Name":  "RemoteEventLogSvc-NP-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "SNMP Trap Service (UDP In)",
+                           "Name":  "SNMPTRAP-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Delivery Optimization (UDP-In)",
+                           "Name":  "DeliveryOptimization-UDP-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Router Advertisement (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-RA-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Destination Unreachable Fragmentation Needed (ICMPv4-In)",
+                           "Name":  "CoreNet-ICMP4-DUFRAG-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Dynamic Host Configuration Protocol (DHCP-In)",
+                           "Name":  "CoreNet-DHCP-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD-In)",
+                           "Name":  "NETDIS-DAS-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Routing and Remote Access (GRE-In)",
+                           "Name":  "RRAS-GRE-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "TPM Virtual Smart Card Management (DCOM-In)",
+                           "Name":  "TPMVSCMGR-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Dynamic Host Configuration Protocol for IPv6(DHCPV6-In)",
+                           "Name":  "CoreNet-DHCPV6-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Distributed Transaction Coordinator (RPC)",
+                           "Name":  "MSDTC-KTMRM-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery for Teredo (SSDP-In)",
+                           "Name":  "NETDIS-SSDPSrv-In-UDP-Teredo",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Distributed Transaction Coordinator (RPC-EPMAP)",
+                           "Name":  "MSDTC-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Wi-Fi Direct Scan Service Use (In)",
+                           "Name":  "WFDPRINT-SCAN-In-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD-In)",
+                           "Name":  "NETDIS-FDPHOST-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD Events-In)",
+                           "Name":  "NETDIS-WSDEVNT-In-TCP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Neighbor Discovery Solicitation (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-NDS-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Event Monitor (RPC-EPMAP)",
+                           "Name":  "EventForwarder-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (DCOM-In)",
+                           "Name":  "RemoteAssistance-DCOM-In-TCP-NoScope-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD EventsSecure-In)",
+                           "Name":  "NETDIS-WSDEVNTS-In-TCP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Volume Management (RPC-EPMAP)",
+                           "Name":  "RVM-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (RA Server TCP-In)",
+                           "Name":  "RemoteAssistance-RAServer-In-TCP-NoScope-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (UPnP-In)",
+                           "Name":  "NETDIS-UPnPHost-In-TCP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Event Log Management (RPC-EPMAP)",
+                           "Name":  "RemoteEventLogSvc-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Event Monitor (RPC)",
+                           "Name":  "EventForwarder-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Media Foundation Network Source IN [UDP 5004-5009]",
+                           "Name":  "NVS-FrameServer-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "SNMP Trap Service (UDP In)",
+                           "Name":  "SNMPTRAP-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Management Instrumentation (ASync-In)",
+                           "Name":  "WMI-ASYNC-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Management Instrumentation (WMI-In)",
+                           "Name":  "WMI-WINMGMT-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Defender Firewall Remote Management (RPC-EPMAP)",
+                           "Name":  "RemoteFwAdmin-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Performance Logs and Alerts (TCP-In)",
+                           "Name":  "PerfLogsAlerts-PLASrv-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Remote Management (HTTP-In)",
+                           "Name":  "WINRM-HTTP-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Delivery Optimization (TCP-In)",
+                           "Name":  "DeliveryOptimization-TCP-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (NB-Name-In)",
+                           "Name":  "NETDIS-NB_Name-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Virtual Machine Monitoring (RPC)",
+                           "Name":  "vm-monitoring-rpc",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "iSCSI Service (TCP-In)",
+                           "Name":  "MsiScsi-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (PNRP-In)",
+                           "Name":  "RemoteAssistance-PnrpSvc-UDP-In-EdgeScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Routing and Remote Access (PPTP-In)",
+                           "Name":  "RRAS-PPTP-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Volume Management - Virtual Disk Service (RPC)",
+                           "Name":  "RVM-VDS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "TPM Virtual Smart Card Management (TCP-In)",
+                           "Name":  "TPMVSCMGR-Server-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (NB-Datagram-In)",
+                           "Name":  "NETDIS-NB_Datagram-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Virtual Machine Monitoring (DCOM-In)",
+                           "Name":  "vm-monitoring-dcom",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Router Solicitation (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-RS-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Management Instrumentation (DCOM-In)",
+                           "Name":  "WMI-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Wireless Display Infrastructure Back Channel (TCP-In)",
+                           "Name":  "WirelessDisplay-Infra-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (Pub-WSD-In)",
+                           "Name":  "NETDIS-FDRESPUB-WSD-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Scheduled Tasks Management (RPC-EPMAP)",
+                           "Name":  "RemoteTask-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (PNRP-In)",
+                           "Name":  "RemoteAssistance-PnrpSvc-UDP-In-EdgeScope-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Peer to Peer Collaboration Foundation (PNRP-In)",
+                           "Name":  "Collab-PNRP-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "DIAL protocol server (HTTP-In)",
+                           "Name":  "DIAL-Protocol-Server-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD Events-In)",
+                           "Name":  "NETDIS-WSDEVNT-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Service Management (RPC-EPMAP)",
+                           "Name":  "RemoteSvcAdmin-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Management Instrumentation (ASync-In)",
+                           "Name":  "WMI-ASYNC-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Virtual Machine Monitoring (NB-Session-In)",
+                           "Name":  "vm-monitoring-nb-session",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Defender Firewall Remote Management (RPC)",
+                           "Name":  "RemoteFwAdmin-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD EventsSecure-In)",
+                           "Name":  "NETDIS-WSDEVNTS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Neighbor Discovery Advertisement (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-NDA-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Media Foundation Network Source IN [TCP 554]",
+                           "Name":  "NVS-FrameServer-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (SSDP-In)",
+                           "Name":  "NETDIS-SSDPSrv-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Service Management (RPC)",
+                           "Name":  "RemoteSvcAdmin-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Service Management (RPC-EPMAP)",
+                           "Name":  "RemoteSvcAdmin-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Remote Management - Compatibility Mode (HTTP-In)",
+                           "Name":  "WINRM-HTTP-Compat-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD-In)",
+                           "Name":  "NETDIS-DAS-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "iSCSI Service (TCP-In)",
+                           "Name":  "MsiScsi-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (NB-Name-In)",
+                           "Name":  "NETDIS-NB_Name-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Parameter Problem (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-PP-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (NB-Datagram-In)",
+                           "Name":  "NETDIS-NB_Datagram-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Service Management (NP-In)",
+                           "Name":  "RemoteSvcAdmin-NP-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Teredo (UDP-In)",
+                           "Name":  "CoreNet-Teredo-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Service Management (RPC)",
+                           "Name":  "RemoteSvcAdmin-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Distributed Transaction Coordinator (RPC-EPMAP)",
+                           "Name":  "MSDTC-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (UPnP-In)",
+                           "Name":  "NETDIS-UPnPHost-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Defender Firewall Remote Management (RPC-EPMAP)",
+                           "Name":  "RemoteFwAdmin-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Service Management (NP-In)",
+                           "Name":  "RemoteSvcAdmin-NP-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (NB-Name-In)",
+                           "Name":  "NETDIS-NB_Name-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking Diagnostics - ICMP Echo Request (ICMPv6-In)",
+                           "Name":  "CoreNet-Diag-ICMP6-EchoRequest-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Volume Management (RPC-EPMAP)",
+                           "Name":  "RVM-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Volume Management - Virtual Disk Service Loader (RPC)",
+                           "Name":  "RVM-VDSLDR-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "TPM Virtual Smart Card Management (DCOM-In)",
+                           "Name":  "TPMVSCMGR-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "TPM Virtual Smart Card Management (TCP-In)",
+                           "Name":  "TPMVSCMGR-Server-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (SSDP UDP-In)",
+                           "Name":  "RemoteAssistance-SSDPSrv-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery for Teredo (UPnP-In)",
+                           "Name":  "NETDIS-UPnPHost-In-TCP-Teredo",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Netlogon Service (NP-In)",
+                           "Name":  "Netlogon-NamedPipe-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (SSDP-In)",
+                           "Name":  "NETDIS-SSDPSrv-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Virtual Machine Monitoring (Echo Request - ICMPv4-In)",
+                           "Name":  "vm-monitoring-icmpv4",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Connected Devices Platform (UDP-In)",
+                           "Name":  "CDPSvc-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Connected Devices Platform (TCP-In)",
+                           "Name":  "CDPSvc-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Scheduled Tasks Management (RPC-EPMAP)",
+                           "Name":  "RemoteTask-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "mDNS (UDP-In)",
+                           "Name":  "MDNS-In-UDP-Private-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (TCP-In)",
+                           "Name":  "RemoteAssistance-In-TCP-EdgeScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (LLMNR-UDP-In)",
+                           "Name":  "NETDIS-LLMNR-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Virtual Machine Monitoring (Echo Request - ICMPv6-In)",
+                           "Name":  "vm-monitoring-icmpv6",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Routing and Remote Access (L2TP-In)",
+                           "Name":  "RRAS-L2TP-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Packet Too Big (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-PTB-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - IPHTTPS (TCP-In)",
+                           "Name":  "CoreNet-IPHTTPS-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Defender Firewall Remote Management (RPC)",
+                           "Name":  "RemoteFwAdmin-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "AllJoyn Router (TCP-In)",
+                           "Name":  "AllJoyn-Router-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "AllJoyn Router (UDP-In)",
+                           "Name":  "AllJoyn-Router-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Multicast Listener Done (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-LD-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD EventsSecure-In)",
+                           "Name":  "NETDIS-WSDEVNTS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Destination Unreachable (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-DU-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (NB-Datagram-In)",
+                           "Name":  "NETDIS-NB_Datagram-In-UDP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Connected Devices Platform - Wi-Fi Direct Transport (TCP-In)",
+                           "Name":  "CDPSvc-WFD-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Scheduled Tasks Management (RPC)",
+                           "Name":  "RemoteTask-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Performance Logs and Alerts (DCOM-In)",
+                           "Name":  "PerfLogsAlerts-DCOM-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Performance Logs and Alerts (TCP-In)",
+                           "Name":  "PerfLogsAlerts-PLASrv-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Remote Management (HTTP-In)",
+                           "Name":  "WINRM-HTTP-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD Events-In)",
+                           "Name":  "NETDIS-WSDEVNT-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Wi-Fi Direct Network Discovery (In)",
+                           "Name":  "WFDPRINT-DAFWSD-In-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Wireless Display (TCP-In)",
+                           "Name":  "WirelessDisplay-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Collaboration Computer Name Registration Service (SSDP-In)",
+                           "Name":  "PNRPMNRS-SSDPSrv-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (UPnP-In)",
+                           "Name":  "NETDIS-UPnPHost-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Performance Logs and Alerts (DCOM-In)",
+                           "Name":  "PerfLogsAlerts-DCOM-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Event Log Management (RPC-EPMAP)",
+                           "Name":  "RemoteEventLogSvc-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Management Instrumentation (DCOM-In)",
+                           "Name":  "WMI-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (SSDP TCP-In)",
+                           "Name":  "RemoteAssistance-SSDPSrv-In-TCP-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Distributed Transaction Coordinator (RPC)",
+                           "Name":  "MSDTC-KTMRM-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Proximity sharing over TCP (TCP sharing-In)",
+                           "Name":  "ProximityUxHost-Sharing-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (Pub-WSD-In)",
+                           "Name":  "NETDIS-FDRESPUB-WSD-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Internet Group Management Protocol (IGMP-In)",
+                           "Name":  "CoreNet-IGMP-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Management Instrumentation (WMI-In)",
+                           "Name":  "WMI-WINMGMT-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Multicast Listener Report v2 (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-LR2-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Volume Management - Virtual Disk Service Loader (RPC)",
+                           "Name":  "RVM-VDSLDR-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Network Discovery (WSD-In)",
+                           "Name":  "NETDIS-FDPHOST-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Event Log Management (RPC)",
+                           "Name":  "RemoteEventLogSvc-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Multicast Listener Query (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-LQ-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Peer to Peer Collaboration Foundation (SSDP-In)",
+                           "Name":  "Collab-PNRP-SSDPSrv-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Multicast Listener Report (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-LR-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking Diagnostics - ICMP Echo Request (ICMPv4-In)",
+                           "Name":  "CoreNet-Diag-ICMP4-EchoRequest-In-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Secure Socket Tunneling Protocol (SSTP-In)",
+                           "Name":  "SSTP-IN-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "DIAL protocol server (HTTP-In)",
+                           "Name":  "DIAL-Protocol-Server-HTTPSTR-In-TCP-LocalSubnetScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Distributed Transaction Coordinator (TCP-In)",
+                           "Name":  "MSDTC-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Volume Management - Virtual Disk Service (RPC)",
+                           "Name":  "RVM-VDS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Netlogon Service Authz (RPC)",
+                           "Name":  "Netlogon-TCP-RPC-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking - Time Exceeded (ICMPv6-In)",
+                           "Name":  "CoreNet-ICMP6-TE-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "mDNS (UDP-In)",
+                           "Name":  "MDNS-In-UDP-Domain-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Peer to Peer Collaboration Foundation (TCP-In)",
+                           "Name":  "Collab-P2PHost-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Remote Assistance (TCP-In)",
+                           "Name":  "RemoteAssistance-In-TCP-EdgeScope-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking Diagnostics - ICMP Echo Request (ICMPv4-In)",
+                           "Name":  "CoreNet-Diag-ICMP4-EchoRequest-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Remote Management - Compatibility Mode (HTTP-In)",
+                           "Name":  "WINRM-HTTP-Compat-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Distributed Transaction Coordinator (TCP-In)",
+                           "Name":  "MSDTC-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Core Networking Diagnostics - ICMP Echo Request (ICMPv6-In)",
+                           "Name":  "CoreNet-Diag-ICMP6-EchoRequest-In-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "mDNS (UDP-In)",
+                           "Name":  "MDNS-In-UDP-Public-Active",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player (UDP-In)",
+                           "Name":  "WMP-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (RTCP-Streaming-In)",
+                           "Name":  "PlayTo-In-UDP-LocalSubnetScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - HTTP Streaming (TCP-In)",
+                           "Name":  "MCX-HTTPSTR-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - qWave (UDP-In)",
+                           "Name":  "MCX-QWave-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (qWave-TCP-In)",
+                           "Name":  "WMPNSS-QWave-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (qWave-UDP-In)",
+                           "Name":  "WMPNSS-QWave-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (RTCP-Streaming-In)",
+                           "Name":  "PlayTo-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (UPnP-In)",
+                           "Name":  "WMPNSS-UPnPHost-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (UDP-In)",
+                           "Name":  "WMPNSS-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (TCP-In)",
+                           "Name":  "WMPNSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (qWave-TCP-In)",
+                           "Name":  "WMPNSS-QWave-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (RTSP-Streaming-In)",
+                           "Name":  "PlayTo-In-RTSP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - WMDRM-ND/RTP/RTCP (UDP-In)",
+                           "Name":  "MCX-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player x86 (UDP-In)",
+                           "Name":  "WMP-In-UDP-x86",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (UDP-In)",
+                           "Name":  "WMPNSS-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (TCP-In)",
+                           "Name":  "WMPNSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (Streaming-UDP-In)",
+                           "Name":  "WMPNSS-WMP-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device functionality (qWave-UDP-In)",
+                           "Name":  "PlayTo-QWave-In-UDP-PlayToScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (Streaming-UDP-In)",
+                           "Name":  "WMPNSS-WMP-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - RTSP (TCP-In)",
+                           "Name":  "MCX-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - XSP (TCP-In)",
+                           "Name":  "MCX-TERMSRV-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (SSDP-In)",
+                           "Name":  "WMPNSS-SSDPSrv-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Wireless Portable Devices (UPnP-In)",
+                           "Name":  "WPDMTP-UPnPHost-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (HTTP-Streaming-In)",
+                           "Name":  "WMPNSS-HTTPSTR-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (HTTP-Streaming-In)",
+                           "Name":  "PlayTo-HTTPSTR-In-TCP-LocalSubnetScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device functionality (qWave-TCP-In)",
+                           "Name":  "PlayTo-QWave-In-TCP-PlayToScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - SSDP (UDP-In)",
+                           "Name":  "MCX-SSDPSrv-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device SSDP Discovery (UDP-In)",
+                           "Name":  "PlayTo-SSDP-Discovery-PlayToScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Wireless Portable Devices (SSDP-In)",
+                           "Name":  "WPDMTP-SSDPSrv-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device UPnP Events (TCP-In)",
+                           "Name":  "PlayTo-UPnP-Events-PlayToScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (RTSP-Streaming-In)",
+                           "Name":  "PlayTo-In-RTSP-LocalSubnetScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (RTCP-Streaming-In)",
+                           "Name":  "PlayTo-In-UDP-PlayToScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - Media Streaming (TCP-In)",
+                           "Name":  "MCX-PlayTo-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (HTTP-Streaming-In)",
+                           "Name":  "PlayTo-HTTPSTR-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (HTTP-Streaming-In)",
+                           "Name":  "PlayTo-HTTPSTR-In-TCP-PlayToScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Cast to Device streaming server (RTSP-Streaming-In)",
+                           "Name":  "PlayTo-In-RTSP-PlayToScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (HTTP-Streaming-In)",
+                           "Name":  "WMPNSS-HTTPSTR-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player Network Sharing Service (qWave-UDP-In)",
+                           "Name":  "WMPNSS-QWave-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Media Center Extenders - qWave (TCP-In)",
+                           "Name":  "MCX-QWave-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "FTP Server Secure (FTP SSL Traffic-In)",
+                           "Name":  "IIS-WebServerRole-FTP-In-TCP-990",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "World Wide Web Services (QUIC Traffic-In)",
+                           "Name":  "IIS-WebServerRole-QUIC-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "World Wide Web Services (HTTPS Traffic-In)",
+                           "Name":  "IIS-WebServerRole-HTTPS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "World Wide Web Services (HTTP Traffic-In)",
+                           "Name":  "IIS-WebServerRole-HTTP-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "FTP Server (FTP Traffic-In)",
+                           "Name":  "IIS-WebServerRole-FTP-In-TCP-21",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "FTP Server Passive (FTP Passive Traffic-In)",
+                           "Name":  "IIS-WebServerRole-FTP-Passive-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ipfs.exe",
+                           "Name":  "UDP Query User{C82F69BE-8632-488D-8C76-2F4209010216}C:\\users\\ryan\\apps\\kubo_v0.31.0\\kubo\\ipfs.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ipfs.exe",
+                           "Name":  "TCP Query User{8DCD7D7E-38B4-49FB-8CFC-8C923D3E29F5}C:\\users\\ryan\\apps\\kubo_v0.31.0\\kubo\\ipfs.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ipfs",
+                           "Name":  "UDP Query User{E6394F12-2967-4AAF-8EA6-AA870486119F}C:\\program files\\ipfs desktop\\resources\\app.asar.unpacked\\node_modules\\kubo\\kubo\\ipfs.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ipfs",
+                           "Name":  "TCP Query User{BC79423B-5F2E-4719-B11A-25473D1A43EE}C:\\program files\\ipfs desktop\\resources\\app.asar.unpacked\\node_modules\\kubo\\kubo\\ipfs.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "IPFS Desktop",
+                           "Name":  "UDP Query User{B124957D-29E5-4680-85B8-B27618D983CD}C:\\program files\\ipfs desktop\\ipfs desktop.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "IPFS Desktop",
+                           "Name":  "TCP Query User{D128781D-D761-4E13-9125-4FECAC1A0752}C:\\program files\\ipfs desktop\\ipfs desktop.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "adb.exe",
+                           "Name":  "UDP Query User{ABB61110-94C0-4A1B-85E0-31A7F9221F4A}C:\\users\\ryan\\appdata\\local\\android\\sdk\\platform-tools\\adb.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "adb.exe",
+                           "Name":  "TCP Query User{8C273634-798A-4B2B-A4C3-87B9536E170B}C:\\users\\ryan\\appdata\\local\\android\\sdk\\platform-tools\\adb.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "UDP Query User{564229EF-29A7-4A26-9A16-0091E3D20F26}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.2032.0_x64__qbz5n2kfra8p0\\python3.12.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "TCP Query User{E7FC59C3-4E0D-4C15-97A9-0BE44889DD1C}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.2032.0_x64__qbz5n2kfra8p0\\python3.12.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Docker Desktop Backend",
+                           "Name":  "UDP Query User{7522EC2A-ADD8-4485-A402-7C98429E9BD5}C:\\program files\\docker\\docker\\resources\\com.docker.backend.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Docker Desktop Backend",
+                           "Name":  "TCP Query User{AD8DD7EF-0FA7-414D-A5E2-92313ECC2FEE}C:\\program files\\docker\\docker\\resources\\com.docker.backend.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "popcorn-time.exe",
+                           "Name":  "UDP Query User{04ECEFEF-14F5-42DF-B0FC-00169EE40D7E}C:\\users\\ryan\\appdata\\local\\popcorn-time\\popcorn-time.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "popcorn-time.exe",
+                           "Name":  "TCP Query User{6205E54E-935F-4DAD-8227-6885C42E5865}C:\\users\\ryan\\appdata\\local\\popcorn-time\\popcorn-time.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Firefox (C:\\Program Files\\Mozilla Firefox)",
+                           "Name":  "{F93080A7-1317-464F-A4B8-F7088FBC069A}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Firefox (C:\\Program Files\\Mozilla Firefox)",
+                           "Name":  "{004DA61B-FF7B-4092-B188-92B1B5553D7D}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "UDP Query User{391AB09C-26AE-475C-A564-7F8AF7033D26}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.2032.0_x64__qbz5n2kfra8p0\\python.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "TCP Query User{44DBFCA9-BC0C-48B4-AE3E-CE477DAD7E02}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.2032.0_x64__qbz5n2kfra8p0\\python.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Node.js JavaScript Runtime",
+                           "Name":  "UDP Query User{07CF64A4-2AB7-4A52-9C7E-413C26D8D054}C:\\program files\\nodejs\\node.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Node.js JavaScript Runtime",
+                           "Name":  "TCP Query User{733E9A3D-FD2A-4549-91B8-8AE5A4242DD7}C:\\program files\\nodejs\\node.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "UDP Query User{4BB0776E-A1CA-4432-B4DE-22367366F219}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.1776.0_x64__qbz5n2kfra8p0\\python.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "TCP Query User{299178B2-543D-43EE-BAFD-CE70CEB8ACDF}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.1776.0_x64__qbz5n2kfra8p0\\python.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "java.exe",
+                           "Name":  "UDP Query User{D385928F-98F1-4FC2-A807-06D1306F0238}C:\\users\\ryan\\.pydev_vscode\\java19\\jdk-19.0.2+7-jre\\bin\\java.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "java.exe",
+                           "Name":  "TCP Query User{2902A01C-74DA-4CF6-8810-04E99CE57637}C:\\users\\ryan\\.pydev_vscode\\java19\\jdk-19.0.2+7-jre\\bin\\java.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Desktop App Web Viewer",
+                           "Name":  "Microsoft.Win32WebViewHost_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Your account",
+                           "Name":  "Microsoft.Windows.CloudExperienceHost_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Sticky Notes",
+                           "Name":  "Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "cursor.exe",
+                           "Name":  "TCP Query User{5A9FD050-52C6-4D51-A543-66E2C8A38107}C:\\users\\ryan\\appdata\\local\\programs\\cursor\\cursor.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "cursor.exe",
+                           "Name":  "UDP Query User{147F74FC-E568-4678-884F-87589B0B661C}C:\\users\\ryan\\appdata\\local\\programs\\cursor\\cursor.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows PowerShell",
+                           "Name":  "TCP Query User{112D386A-C19D-4181-A15D-2932111E7926}C:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows PowerShell",
+                           "Name":  "UDP Query User{1A2BDE5B-204D-4FF5-A69B-747988DE428B}C:\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ReasonLabs UI v1.6.0",
+                           "Name":  "{91E4ED8E-F1FB-4FCA-9E6E-B1DFE7C51790}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Port 3306",
+                           "Name":  "{7AC40AE5-50EB-4E63-86D3-17ABABF38029}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Port 33060",
+                           "Name":  "{C9F14803-8F4E-402A-A688-9C30C82EBD75}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Reader Notification Client",
+                           "Name":  "ReaderNotificationClient_e1rzdqpraam7r-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "chrome.exe",
+                           "Name":  "TCP Query User{259B9C61-5E81-4E39-9FDF-23B54ACAF7BD}C:\\users\\ryan\\onedrive\\ehsa\\desktop\\scraper\\chrome-win64\\chrome.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "chrome.exe",
+                           "Name":  "UDP Query User{943F987A-B641-4F62-AEAB-B420A9FB9BC0}C:\\users\\ryan\\onedrive\\ehsa\\desktop\\scraper\\chrome-win64\\chrome.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "netsimd.exe",
+                           "Name":  "TCP Query User{9FB273A0-3343-41BA-A097-2AEFF3877B3E}C:\\users\\ryan\\appdata\\local\\android\\sdk\\emulator\\netsimd.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "netsimd.exe",
+                           "Name":  "UDP Query User{C872708D-CD47-4D53-AD06-19C857A135DE}C:\\users\\ryan\\appdata\\local\\android\\sdk\\emulator\\netsimd.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Java(TM) Platform SE binary",
+                           "Name":  "TCP Query User{49DDC35D-144A-4DC4-837D-D3DD703CCD01}C:\\program files\\java\\jdk-17\\bin\\java.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Java(TM) Platform SE binary",
+                           "Name":  "UDP Query User{4C6FB7FE-587A-44BA-A78A-B71C67EDA398}C:\\program files\\java\\jdk-17\\bin\\java.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "OpenJDK Platform binary",
+                           "Name":  "TCP Query User{630AF058-3DE6-4275-949F-7CA106ABA57D}C:\\program files\\android\\android studio\\jbr\\bin\\java.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "OpenJDK Platform binary",
+                           "Name":  "UDP Query User{D228D201-50FA-412A-BCE9-FA37FA446B46}C:\\program files\\android\\android studio\\jbr\\bin\\java.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "lm studio.exe",
+                           "Name":  "TCP Query User{8F8D34EF-9B00-48DA-BCBB-7BDD33FCE45C}C:\\users\\ryan\\appdata\\local\\programs\\lm-studio\\lm studio.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "lm studio.exe",
+                           "Name":  "UDP Query User{112A94C3-C9D7-4873-A312-27D69FA8838C}C:\\users\\ryan\\appdata\\local\\programs\\lm-studio\\lm studio.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Ollama 11434",
+                           "Name":  "{04938D36-98F3-4302-B669-C0E7D968FE9A}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Work or school account",
+                           "Name":  "Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Inbound Rule for Remote Shutdown (TCP-In)",
+                           "Name":  "Wininit-Shutdown-In-Rule-TCP-RPC",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "WFD ASP Coordination Protocol (UDP-In)",
+                           "Name":  "Microsoft-Windows-WLANSvc-ASP-CP-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "WFD Driver-only (TCP-In)",
+                           "Name":  "WiFiDirect-KM-Driver-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Inbound Rule for Remote Shutdown (RPC-EP-In)",
+                           "Name":  "Wininit-Shutdown-In-Rule-TCP-RPC-EPMapper",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "WFD Driver-only (UDP-In)",
+                           "Name":  "WiFiDirect-KM-Driver-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "WsToastNotification",
+                           "Name":  "{7E5EF13F-80B5-4209-8F08-AD123AFCBC88}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "xwin_mobax.exe",
+                           "Name":  "TCP Query User{FF02A9B1-798B-42DB-9146-211F45608155}C:\\users\\ryan\\appdata\\roaming\\mobaxterm\\slash\\mx86_64b\\bin\\xwin_mobax.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "xwin_mobax.exe",
+                           "Name":  "UDP Query User{0102A6FB-8012-4ECC-8894-17C571156366}C:\\users\\ryan\\appdata\\roaming\\mobaxterm\\slash\\mx86_64b\\bin\\xwin_mobax.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Spooler Service - RPC-EPMAP)",
+                           "Name":  "FPS-RPCSS-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Spooler Service - RPC)",
+                           "Name":  "FPS-SpoolSvc-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (NB-Session-In)",
+                           "Name":  "FPS-NB_Session-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Spooler Service - RPC)",
+                           "Name":  "FPS-SpoolSvc-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Restrictive) (SMB-In)",
+                           "Name":  "FPS-SMB-In-TCP-V2",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Spooler Service Worker - RPC)",
+                           "Name":  "FPS-SpoolWorker-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (NB-Datagram-In)",
+                           "Name":  "FPS-NB_Datagram-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (NB-Name-In)",
+                           "Name":  "FPS-NB_Name-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Restrictive) (LLMNR-UDP-In)",
+                           "Name":  "FPS-LLMNR-In-UDP-V2",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Spooler Service - RPC-EPMAP)",
+                           "Name":  "FPS-RPCSS-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (NB-Name-In)",
+                           "Name":  "FPS-NB_Name-In-UDP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Restrictive) (Spooler Service - RPC)",
+                           "Name":  "FPS-SpoolSvc-In-TCP-V2",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (NB-Session-In)",
+                           "Name":  "FPS-NB_Session-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Echo Request - ICMPv4-In)",
+                           "Name":  "FPS-ICMP4-ERQ-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Restrictive) (Spooler Service Worker - RPC)",
+                           "Name":  "FPS-SpoolWorker-In-TCP-V2",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (SMB-In)",
+                           "Name":  "FPS-SMB-In-TCP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (SMB-In)",
+                           "Name":  "FPS-SMB-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Spooler Service Worker - RPC)",
+                           "Name":  "FPS-SpoolWorker-In-TCP-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Restrictive) (Echo Request - ICMPv4-In)",
+                           "Name":  "FPS-ICMP4-ERQ-In-V2",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Echo Request - ICMPv6-In)",
+                           "Name":  "FPS-ICMP6-ERQ-In",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Restrictive) (Spooler Service - RPC-EPMAP)",
+                           "Name":  "FPS-RPCSS-In-TCP-V2",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Echo Request - ICMPv6-In)",
+                           "Name":  "FPS-ICMP6-ERQ-In-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (NB-Datagram-In)",
+                           "Name":  "FPS-NB_Datagram-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Echo Request - ICMPv4-In)",
+                           "Name":  "FPS-ICMP4-ERQ-In-NoScope",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (LLMNR-UDP-In)",
+                           "Name":  "FPS-LLMNR-In-UDP",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "File and Printer Sharing (Restrictive) (Echo Request - ICMPv6-In)",
+                           "Name":  "FPS-ICMP6-ERQ-In-V2",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "anydesk.exe",
+                           "Name":  "TCP Query User{83315848-D87E-4989-8C16-CDC6228D106E}C:\\users\\ryan\\appdata\\local\\temp\\microsoftedgedownloads\\ee7967c7-6d71-4541-8da0-318629b29b95\\anydesk.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "anydesk.exe",
+                           "Name":  "UDP Query User{5ADDCA1A-BDB7-47F4-BFDE-F7D3C3BC4595}C:\\users\\ryan\\appdata\\local\\temp\\microsoftedgedownloads\\ee7967c7-6d71-4541-8da0-318629b29b95\\anydesk.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Mail and Calendar",
+                           "Name":  "microsoft.windowscommunicationsapps_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "@{MicrosoftWindows.LKG.DesktopSpotlight_1000.26100.3775.0_x64__cw5n1h2txyewy?ms-resource://MicrosoftWindows.LKG.DesktopSpotlight/Resources/ProductPkgDisplayName}",
+                           "Name":  "MicrosoftWindows.LKG.DesktopSpotlight_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft To Do",
+                           "Name":  "Microsoft.Todos_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{6393A3E1-AEC6-4177-A1C8-37CC631A1E33}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{2C09D0BC-895D-44CA-8FE2-23A8DCD1E4D7}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{2BEE0436-B4E8-46F9-A881-859B782AA37E}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{22B693DB-E1C0-41F3-B7A9-787A48BB17E0}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{7782D25C-4847-43A5-9F6E-F191701947F6}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{0CD060ED-E095-4882-B2DC-4F704DF69E00}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{65BD9DD0-C9B3-4103-BBE9-62DBDE14E03A}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{3B2C26F7-E8CB-453A-81DA-AE4D53DD17C1}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Journal",
+                           "Name":  "Microsoft.MicrosoftJournal_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Camera",
+                           "Name":  "Microsoft.WindowsCamera_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{54E955CB-0DB9-4956-8819-DFB143CC33CA}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{D48013CB-3FE7-4B4A-80C0-6DF75BFA7710}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{D9B7EBBA-F703-4617-B765-60EF225B2B62}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{A9D8BBDB-6A79-483D-9FD7-21F826A4D4BE}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{023499FD-FAEF-457E-9518-39381311C4EA}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{764921A7-B91F-43C6-A7BD-14788A41AF5D}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{8EDCB610-050C-4AA9-8DF0-B16F58DEA3CA}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{94E7BB67-E802-4FCB-A480-EACC37E8B185}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Lenovo Companion",
+                           "Name":  "E046963F.LenovoCompanion_k1h2ywk1493x8-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{0AD02AA2-D98F-4FF4-BFDF-95802A3ED8D6}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{ED749073-677C-4D82-9177-A6D32AC90FA3}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{8FD3A51D-FB7F-467E-A701-295A882C90DF}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{DBF452F2-A91C-41DD-B585-738E3475FCD0}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{8A7EDAF6-A9C4-44E8-B705-831180E4CA64}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{0D9C64F0-B93E-44CB-B0B5-24E8D005CD9D}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{B6E0524D-B605-4CA3-A2D5-1C1F9716CA5D}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{00459560-0D24-46A5-BDE1-22357F00EE6A}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Start",
+                           "Name":  "Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Feature Experience Pack",
+                           "Name":  "MicrosoftWindows.Client.Photon_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Office Outlook",
+                           "Name":  "{40BC2D5D-C48C-42AB-A755-84FF9B8C2B08}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{6E3FD1EE-4A70-4F8E-A3AA-428CEB8BC750}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{B491CD07-8976-4B10-B3ED-77EB5308B389}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{F4F6CC2F-3D7B-4772-8597-473ADA5B4629}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{1CD77CBA-7790-4F1A-A9C3-B59C95842FE6}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{4FC4F3A1-7764-4BA1-8B2B-8376900EAFAC}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{39615294-76AC-4CBF-9689-26D8B2026AC5}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{FB99C54A-7A2B-4E12-9714-028ABADD5031}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{2FCA0D27-3D43-4B71-AE0C-B42B7043A318}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Shell Experience",
+                           "Name":  "Microsoft.Windows.ShellExperienceHost_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Security",
+                           "Name":  "Microsoft.SecHealthUI_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "MSN Weather",
+                           "Name":  "Microsoft.BingWeather_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Game Bar",
+                           "Name":  "Microsoft.XboxGamingOverlay_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Feedback Hub",
+                           "Name":  "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Media Player",
+                           "Name":  "Microsoft.ZuneMusic_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Store Experience Host",
+                           "Name":  "Microsoft.StorePurchaseApp_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{4D48CCB9-3ADF-4688-BC97-223F45DE2918}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{CA8AACC0-AA9C-474E-B88F-4C164D2F177A}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{43191E06-743A-4663-8E58-E4C29CCBFC2B}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{04F30C78-F1EC-4AA6-82D6-CC231D398484}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{9AE468D3-AD29-4CB3-9BAE-916BB7CB4F80}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{E522785E-B861-4831-A500-92C33B073179}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{30B7AD1C-95B8-4B9E-94C9-918B038D8446}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "ms-resource:ProductPkgDisplayName",
+                           "Name":  "{8478D454-3410-4460-92B8-6D3757046728}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Feature Experience Pack",
+                           "Name":  "MicrosoftWindows.Client.CBS_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Feature Experience Pack",
+                           "Name":  "MicrosoftWindows.Client.Core_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Feature Experience Pack",
+                           "Name":  "MicrosoftWindows.Client.OOBE_cw5n1h2txyewy-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "App Installer",
+                           "Name":  "Microsoft.DesktopAppInstaller_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "zoom.exe",
+                           "Name":  "TCP Query User{8BEDC4D1-EAB5-4474-B319-43BCFA3B7A91}C:\\users\\ryan\\appdata\\roaming\\zoom\\bin\\zoom.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "zoom.exe",
+                           "Name":  "UDP Query User{5F97F479-4C81-4C1E-83AA-252E1BE76202}C:\\users\\ryan\\appdata\\roaming\\zoom\\bin\\zoom.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Defender",
+                           "Name":  "Microsoft.6365217CE6EB4_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Windows Clock",
+                           "Name":  "Microsoft.WindowsAlarms_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Solitaire \u0026 Casual Games",
+                           "Name":  "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "TCP Query User{5324C390-695D-4980-84E3-2CBE3CB7E5A7}C:\\programdata\\anaconda3\\python.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "UDP Query User{36FB8767-FBD8-407B-857A-43076250B294}C:\\programdata\\anaconda3\\python.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Teams",
+                           "Name":  "{ABC44BF4-4697-4A84-8F86-2E2653CD10A2}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Teams",
+                           "Name":  "{6E01C7A7-0906-402E-BB7E-1D04F59F4229}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Teams",
+                           "Name":  "{571DEA3B-D676-4ABE-9E76-BC4017ABBDBC}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Teams",
+                           "Name":  "{D4E833A6-986A-4D9A-91BB-7DAA8BD81989}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Teams",
+                           "Name":  "MSTeams_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Xbox",
+                           "Name":  "Microsoft.GamingApp_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "TCP Query User{B7FE10E7-9982-4208-98FA-3DFA7A5DEF28}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\python3.12.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Python",
+                           "Name":  "UDP Query User{375415D7-D3F1-4729-8C9A-A2744C6EF083}C:\\program files\\windowsapps\\pythonsoftwarefoundation.python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\python3.12.exe",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Films \u0026 TV",
+                           "Name":  "Microsoft.ZuneVideo_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "DuckDuckGo",
+                           "Name":  "{B608A345-07D6-48C7-9640-CCD64924BDC9}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "DuckDuckGo",
+                           "Name":  "{2A9AEC22-3F3A-4AFF-AB54-E6ABB9221ADD}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "DuckDuckGo",
+                           "Name":  "{408CE187-B314-4B76-AFAE-097D52153335}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "DuckDuckGo",
+                           "Name":  "{7B19584A-9EB9-47A3-8B66-65598AC12F83}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Store",
+                           "Name":  "Microsoft.WindowsStore_8wekyb3d8bbwe-In-Allow-ServerCapability",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Dropbox",
+                           "Name":  "{D9D3647D-B95A-441B-8A09-5DB11019878E}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Dropbox",
+                           "Name":  "{6C60BC8A-1733-42E7-B886-1118E2295CCA}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Edge (mDNS-In)",
+                           "Name":  "{67A94D23-56D7-41E8-839B-22E5D3817C9A}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Microsoft Edge (mDNS-In)",
+                           "Name":  "{09E98E11-0E03-4AD3-929B-7945C5D531E7}",
+                           "Direction":  1,
+                           "Action":  2
+                       },
+                       {
+                           "DisplayName":  "Google Chrome (mDNS-In)",
+                           "Name":  "{DA337F50-B864-480E-8D0A-9C42F7D8D185}",
+                           "Direction":  1,
+                           "Action":  2
+                       }
+                   ],
+    "ports":  [
+                  {
+                      "port":  8081,
+                      "tcp":  false
+                  }
+              ],
+    "timestamp":  "2025-11-21T08:50:26.1369688+02:00",
+    "managedCount":  0,
+    "managed":  {
+
+                },
+    "suspiciousCount":  365
+}

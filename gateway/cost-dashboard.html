@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>OpenAI Billing Dashboard</title>
+<style>
+body{background:#0a0f18;color:#d7e6ff;font-family:Segoe UI;padding:20px}
+h1{color:#00eaff}
+.card{background:#111a2b;padding:14px;margin:12px 0;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{padding:6px;border-bottom:1px solid #334}
+th{color:#6fd6ff;text-transform:uppercase;font-size:11px}
+</style>
+</head>
+<body>
+
+<h1>BRIDGE AI — OpenAI Billing Dashboard</h1>
+
+<div class="card">
+ JSON file: <b>openai-usage.json</b><br>
+ auto-refreshes every 2 seconds
+</div>
+
+<div class="card">
+<table id="tbl"><thead>
+<tr><th>Time</th><th>Agent</th><th>Model</th><th>Tokens</th><th>Cost ($)</th></tr>
+</thead><tbody></tbody></table>
+</div>
+
+<script>
+async function load(){
+    try{
+        const r = await fetch("openai-usage.json?_=" + Date.now());
+        const arr = await r.json();
+
+        const tb = document.querySelector("#tbl tbody");
+        tb.innerHTML = "";
+
+        let total = 0;
+
+        arr.slice().reverse().forEach(x=>{
+            total += (x.cost || 0);
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${x.timestamp||""}</td>
+                <td>${x.agent||"-"}</td>
+                <td>${x.model||"-"}</td>
+                <td>${x.tokens||"-"}</td>
+                <td>${(x.cost||0).toFixed(5)}</td>
+            `;
+            tb.appendChild(tr);
+        });
+    }catch(e){}
+}
+setInterval(load,2000);
+load();
+</script>
+
+</body>
+</html>

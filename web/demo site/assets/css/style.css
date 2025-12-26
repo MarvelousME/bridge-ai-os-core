@@ -1,0 +1,16 @@
+﻿:root{
+  --bg:#061025; --card:#071227; --accent:#7c3aed; --muted:#94a3b8; --text:#e6eef8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui;background:linear-gradient(180deg,#061025,#071227);color:var(--text)}
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(255,255,255,0.02);backdrop-filter: blur(4px)}
+.logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#06b6d4)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.container{max-width:1200px;margin:24px auto;padding:18px}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.55)}
+.small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cta{padding:10px 14px;border-radius:8px;text-decoration:none;background:var(--accent);color:white}
+.footer{text-align:center;color:var(--muted);padding:20px;margin-top:40px}

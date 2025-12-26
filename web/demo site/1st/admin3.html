@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • OMEGA ROOT ADMIN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   THEME
+=========================================================== */
+:root {
+  --bg: #000;
+  --red: #ff003c;
+  --darkRed: #a00020;
+  --primary: #00fff2;
+  --accent: #ff00f7;
+  --green: #00ff66;
+  --glass: rgba(25, 8, 25, 0.82);
+  --border: rgba(255, 0, 68, 0.5);
+  --grid: rgba(255,0,80,0.08);
+  --shadow: 0 0 90px rgba(255,0,68,0.28);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  padding:2rem;
+  overflow-x:hidden;
+}
+
+/* ===========================================================
+   BACKGROUND FX — grid + energy orb + holo rings
+=========================================================== */
+.energy-orb {
+  position:fixed;
+  width:1300px;
+  height:1300px;
+  top:45%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  background:radial-gradient(circle, var(--red) 0%, transparent 70%);
+  filter:blur(180px);
+  opacity:0.13;
+  animation:pulse 8s infinite alternate ease-in-out;
+  z-index:-1;
+}
+@keyframes pulse {
+  from { transform:translate(-50%,-50%) scale(0.9); opacity:0.10; }
+  to   { transform:translate(-50%,-50%) scale(1.2); opacity:0.18; }
+}
+
+.grid {
+  position:fixed;
+  inset:0;
+  background:
+    repeating-linear-gradient(0deg, var(--grid) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(90deg, var(--grid) 0 2px, transparent 2px 8px);
+  z-index:-1;
+  opacity:0.2;
+}
+
+.holo {
+  position:fixed;
+  width:750px; height:750px;
+  top:48%; left:50%;
+  transform:translate(-50%,-50%) rotateX(65deg);
+  opacity:0.10;
+  animation:spin 35s linear infinite;
+  z-index:-1;
+}
+@keyframes spin {
+  from { transform:translate(-50%,-50%) rotateX(65deg) rotateZ(0deg); }
+  to   { transform:translate(-50%,-50%) rotateX(65deg) rotateZ(360deg); }
+}
+.ring {
+  position:absolute;
+  width:100%; height:100%;
+  border:1px solid var(--red);
+  border-radius:50%;
+}
+
+/* ===========================================================
+   LOCK SCREEN
+=========================================================== */
+.lock {
+  position:fixed;
+  inset:0;
+  background:black;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+.lock-icon {
+  font-size:8rem;
+  margin-bottom:1rem;
+  text-shadow:0 0 40px var(--red);
+}
+
+.lock input {
+  padding:1rem;
+  font-size:1.3rem;
+  font-family:'JetBrains Mono';
+  width:320px;
+  background:#000;
+  border:2px solid var(--red);
+  color:white;
+  border-radius:12px;
+}
+
+.lock button {
+  margin-top:1.4rem;
+  padding:1rem 2.6rem;
+  background:var(--red);
+  border:none;
+  color:white;
+  font-weight:700;
+  font-size:1.2rem;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.lock button:hover {
+  background:#ff2a55;
+  transform:scale(1.08);
+}
+
+/* ===========================================================
+   ADMIN PANEL
+=========================================================== */
+.panel {
+  max-width:1600px;
+  margin:0 auto;
+  display:none;
+}
+
+header {
+  text-align:center;
+  padding:2rem;
+  background:rgba(255,0,50,0.12);
+  border:2px solid var(--red);
+  border-radius:24px;
+  margin-bottom:2.5rem;
+  box-shadow:var(--shadow);
+}
+
+.logo {
+  font-size:4.2rem;
+  font-weight:700;
+  background:linear-gradient(90deg,var(--red),#ff5577);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.warning {
+  margin-top:1rem;
+  color:var(--red);
+  font-size:1.5rem;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+/* ===========================================================
+   GRID / CONTROL CARDS
+=========================================================== */
+.grid-panel {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+  gap:2rem;
+}
+
+.card {
+  padding:2rem;
+  background:var(--glass);
+  border:2px solid var(--red);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+
+.card h3 {
+  font-size:1.9rem;
+  margin-bottom:1.4rem;
+  color:var(--red);
+}
+
+input, select, button {
+  width:100%;
+  margin:0.7rem 0;
+  padding:1.1rem;
+  font-family:'JetBrains Mono';
+  background:#000;
+  border:1px solid var(--red);
+  border-radius:12px;
+  color:white;
+}
+
+button {
+  background:var(--red);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover {
+  transform:scale(1.06);
+  box-shadow:0 0 50px var(--red);
+}
+
+/* Danger buttons */
+.danger {
+  background:#ff0033 !important;
+  border-color:#ff0044;
+}
+
+/* ===========================================================
+   TERMINAL
+=========================================================== */
+.terminal {
+  margin-top:3rem;
+  background:#000c;
+  border:2px solid var(--red);
+  border-radius:14px;
+  padding:2rem;
+  font-family:'JetBrains Mono';
+  color:#ff6688;
+  height:440px;
+  overflow-y:auto;
+  font-size:1.14rem;
+  line-height:1.8;
+  box-shadow:var(--shadow);
+}
+
+.terminal::before {
+  content:"BRIDGE AI OS — OMEGA ROOT CONTROL LOG";
+  color:var(--red);
+  font-size:0.9rem;
+  display:block;
+  margin-bottom:1rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="energy-orb"></div>
+<div class="grid"></div>
+
+<div class="holo">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+</div>
+
+<!-- ===========================================================
+     LOCK SCREEN
+=========================================================== -->
+<div class="lock" id="lock">
+  <div class="lock-icon">☠</div>
+  <div style="font-size:2rem;margin-bottom:1rem;">OMEGA ROOT ACCESS REQUIRED</div>
+  <input type="password" id="pass" placeholder="ENTER MASTER PASSWORD">
+  <button onclick="auth()">UNLOCK ADMIN PANEL</button>
+</div>
+
+<!-- ===========================================================
+     ADMIN PANEL
+=========================================================== -->
+<div class="panel" id="panel">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="warning">OMEGA ROOT ADMIN • FULL NETWORK DOMINION</div>
+  </header>
+
+  <div class="grid-panel">
+
+    <!-- PAYOUT -->
+    <div class="card">
+      <h3>Instant Global Payout</h3>
+      <input type="text" id="payAddr" placeholder="Wallet address">
+      <input type="number" id="payAmt" placeholder="Amount (USD)">
+      <button class="danger" onclick="fakePay()">EXECUTE PAYOUT NOW</button>
+    </div>
+
+    <!-- BOOSTERS -->
+    <div class="card">
+      <h3>Boost Global Metrics</h3>
+      <button onclick="boost('nodes',8000)">+8,000 Nodes</button>
+      <button onclick="boost('hash',0.7)">+0.7 EH/s Hashrate</button>
+      <button onclick="boost('payout',$750000)">+$750K Paid Out</button>
+      <button onclick="boost('users',20000)">+20,000 Users</button>
+    </div>
+
+    <!-- USER OPS -->
+    <div class="card">
+      <h3>User Manipulation</h3>
+      <input type="text" id="target" placeholder="Wallet or Node ID">
+      <button onclick="setEarnings(25000)">Give $25,000 Earnings</button>
+      <button onclick="setEarnings(100000)">Give $100,000 Earnings</button>
+      <button onclick="rankUp()">Promote to Diamond Tier</button>
+      <button class="danger" onclick="ban()">BAN NODE</button>
+    </div>
+
+    <!-- BROADCAST -->
+    <div class="card">
+      <h3>Broadcast System Message</h3>
+      <select id="msgType">
+        <option>URGENT</option>
+        <option>MAINTENANCE</option>
+        <option>AIRDROP</option>
+        <option>SECURITY</option>
+      </select>
+      <input type="text" id="msgText" placeholder="Message to all nodes">
+      <button onclick="broadcast()">SEND GLOBAL BROADCAST</button>
+    </div>
+
+    <!-- LIVE INJECTION -->
+    <div class="card">
+      <h3>Inject Fake Terminal Events</h3>
+      <button onclick="inject('Global whale joined — 22,000 new nodes')">Whale Join</button>
+      <button onclick="inject('Mega payout wave — +$22M distributed')">Payout Wave</button>
+      <button onclick="inject('Bridge AI trending on X — traffic +420%')">Social Surge</button>
+      <button onclick="inject('🔥 EMERGENCY PATCH 3.1 DEPLOYED')">Patch Deploy</button>
+    </div>
+
+    <!-- DANGER ZONE -->
+    <div class="card">
+      <h3>⚠ DANGER ZONE</h3>
+      <button class="danger" onclick="nuke()">WIPE ALL USER DATA</button>
+      <button class="danger" onclick="crash()">SIMULATE NETWORK CRASH</button>
+    </div>
+
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal" id="log">
+    <div>> Omega Root admin session initialized</div>
+    <div>> Monitoring 1,847,291 worldwide nodes…</div>
+    <div>> Standing by for operator commands</div>
+  </div>
+
+</div>
+
+<script>
+/* ===========================================================
+   AUTH
+=========================================================== */
+const PASS = "omega2025";
+
+function auth(){
+  if(document.getElementById('pass').value === PASS){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('panel').style.display='block';
+    log("⚡ ACCESS GRANTED — Welcome, Root Operator.");
+  } else {
+    alert("ACCESS DENIED");
+  }
+}
+
+/* ===========================================================
+   LOG FUNCTION
+=========================================================== */
+function log(msg){
+  const x = document.createElement('div');
+  x.textContent = "> " + msg;
+  document.getElementById('log').appendChild(x);
+  document.getElementById('log').scrollTop = document.getElementById('log').scrollHeight;
+}
+
+/* ===========================================================
+   ACTIONS
+=========================================================== */
+function fakePay(){
+  const addr = document.getElementById('payAddr').value || "0xXXXX…";
+  const amt  = document.getElementById('payAmt').value || "10000";
+  log(`PAYOUT EXECUTED → ${addr} received $${amt}`);
+}
+
+function boost(type, amt){
+  log(`GLOBAL BOOST APPLIED → ${type} +${amt}`);
+}
+
+function setEarnings(amt){
+  const target = document.getElementById('target').value || "UnknownUser";
+  log(`EARNINGS MODIFIED → ${target} now has $${amt}`);
+}
+
+function rankUp(){
+  log("USER UPGRADED → Diamond Tier Access Granted");
+}
+
+function ban(){
+  log("NODE BANNED PERMANENTLY — Access Terminated");
+}
+
+function broadcast(){
+  const type = document.getElementById('msgType').value;
+  const msg  = document.getElementById('msgText').value || "System message";
+  log(`GLOBAL BROADCAST [${type}] → "${msg}"`);
+}
+
+function inject(msg){
+  log(`FEED INJECTION → ${msg}`);
+}
+
+function nuke(){
+  if(confirm("Are you sure you want to execute OMEGA NUKE?")){
+    log("🚨 OMEGA NUKE EXECUTED — ALL USER DATA PURGED");
+  }
+}
+
+function crash(){
+  log("🔥 SIMULATED NETWORK CRASH — ALL NODES OFFLINE")
+}
+</script>
+</body>
+</html>

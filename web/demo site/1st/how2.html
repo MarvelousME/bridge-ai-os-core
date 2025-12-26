@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BRIDGE AI OS — One-Pager (2025)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background:#000; color:#fff; }
+    .glow { text-shadow:0 0 40px #00ffff; }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-white">
+
+<div class="max-w-5xl mx-auto p-8">
+
+  <!-- Title -->
+  <div class="text-center py-12">
+    <h1 class="text-6xl md:text-8xl font-black bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent glow">
+      BRIDGE AI OS
+    </h1>
+    <p class="text-3xl mt-6 text-cyan-300">The Operating System That Pays You</p>
+  </div>
+
+  <!-- One-liner -->
+  <div class="text-center text-2xl mb-12 text-gray-300">
+    Install in 8 seconds → Keep your computer on → Earn real money 24/7 while you sleep.
+  </div>
+
+  <!-- Core Breakdown -->
+  <div class="grid md:grid-cols-3 gap-10 text-center">
+
+    <div class="bg-gradient-to-br from-cyan-900/20 to-transparent rounded-3xl p-10 border border-cyan-500/30">
+      <div class="text-6xl mb-4">Computer</div>
+      <h3 class="text-3xl font-bold text-cyan-400 mb-4">1. You Install</h3>
+      <p class="text-xl text-gray-300">
+        8-second silent installer (Windows • macOS • Linux)<br>
+        Runs in background. Zero battery drain. No noise.
+      </p>
+    </div>
+
+    <div class="bg-gradient-to-br from-purple-900/20 to-transparent rounded-3xl p-10 border border-purple-500/30">
+      <div class="text-6xl mb-4">Currency</div>
+      <h3 class="text-3xl font-bold text-purple-400 mb-4">2. You Earn Daily</h3>
+      <p class="text-xl text-gray-300">
+        Your idle GPU/CPU is rented for:<br>
+        • AI image/video generation<br>
+        • LLM inference (ChatGPT-style)<br>
+        • Cloud gaming<br>
+        • Arbitrage bots<br>
+        • DePIN bandwidth
+        <br><br>
+        <strong class="text-2xl text-green-400">Avg RTX 4090: $380–$1,100/day</strong>
+      </p>
+    </div>
+
+    <div class="bg-gradient-to-br from-green-900/20 to-transparent rounded-3xl p-10 border border-green-500/30">
+      <div class="text-6xl mb-4">Heart</div>
+      <h3 class="text-3xl font-bold text-green-400 mb-4">3. World Gets Better</h3>
+      <p class="text-xl text-gray-300">
+        8 % of all network revenue automatically funds real charities (on-chain):<br><br>
+        8.4 million meals delivered<br>
+        1,294 solar schools built<br>
+        12.8 million trees planted<br>
+        127,483 children educated
+      </p>
+    </div>
+  </div>
+
+  <!-- Live Stats -->
+  <div class="text-center my-20">
+    <p class="text-2xl text-gray-400 mb-8">Live Network — 20 Nov 2025</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div><p class="text-5xl font-black text-cyan-400" id="nodes">1,847,291</p><p>Active Nodes</p></div>
+      <div><p class="text-5xl font-black text-green-400">$128.4M</p><p>Paid to Users</p></div>
+      <div><p class="text-5xl font-black text-purple-400" id="daily">$1.92M</p><p>Paid Today</p></div>
+      <div><p class="text-5xl font-black text-yellow-400">142</p><p>Countries</p></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="text-center py-20">
+    <p class="text-4xl mb-8">Zero risk. Zero effort. No KYC.</p>
+    <button class="px-16 py-8 text-4xl font-black rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 text-black shadow-2xl shadow-cyan-500/50 hover:scale-105 transition">
+      INSTALL FREE — 8 SECONDS
+    </button>
+    <p class="text-xl mt-8 text-gray-400">
+      Installer drops December 2025 — Join waitlist: <strong>bridgeai@proton.me</strong>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="text-center py-12 text-gray-500 text-sm">
+    No pre-mine • No VC • No bullshit • Just money + real-world impact
+  </div>
+</div>
+
+<script>
+// Live counters (pure eye candy)
+setInterval(() => {
+  document.getElementById('nodes').textContent = (1847291 + Math.floor(Math.random()*3000)).toLocaleString();
+  document.getElementById('daily').textContent = '$' + (1.84 + Math.random()*0.2).toFixed(2) + 'M';
+}, 3000);
+</script>
+
+</body>
+</html>

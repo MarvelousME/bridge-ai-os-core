@@ -1,0 +1,8 @@
+﻿{
+  "name": "DeceptionAI",
+  "description": "Deception AI: safe honeypot and decoy environment for suspicious activity.",
+  "type": "security",
+  "version": "1.0.0",
+  "enabled": false,
+  "created": "' + (Get-Date).ToString("yyyy-MM-dd HH:mm:ss") + '"
+}

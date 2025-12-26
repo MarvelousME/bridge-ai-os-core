@@ -1,0 +1,166 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BRIDGE AI — Agent Grid</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;background:#071221;color:#e6eef8;margin:0;padding:18px}
+    h1{margin:0 0 12px;color:#00eaff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:#05101a;padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+    .tile{font-size:20px;font-weight:700}
+    .ok{color:#7fff9e} .warn{color:#ffd27f} .bad{color:#ff6b6b}
+    #console{height:240px;overflow:auto;background:#021018;padding:8px;border-radius:6px}
+    .proc{font-size:12px}
+    .controls button{margin-right:6px}
+    pre{white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <h1>BRIDGE AI — AGENT GRID (Upgrade X)</h1>
+  <div style="margin-bottom:8px">
+    <span class="controls">
+      <button onclick="refresh()">Refresh</button>
+      <button onclick="runHealSelected()">Auto-Heal Selected</button>
+    </span>
+  </div>
+
+  <div class="grid" id="agentGrid"></div>
+
+  <h3 style="margin-top:14px">Realtime Event Console</h3>
+  <div id="console" class="card"></div>
+
+  <h3 style="margin-top:14px">Process Tree (visualizer stub)</h3>
+  <div class="card proc"><pre id="procTree">Loading process tree…</pre></div>
+
+  <h3 style="margin-top:14px">Agent Chat Terminal</h3>
+  <div class="card">
+    From: <input id="from" value="local-console" /> To: <input id="to" value="all" />
+    <div><textarea id="msg" style="width:100%;height:60px"></textarea></div>
+    <div><button onclick="sendMsg()">Send</button></div>
+  </div>
+
+<script>
+const base = "http://127.0.0.1:8081";
+async function fetchJSON(path){
+  try {
+    const r = await fetch(path);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch(e){ return null; }
+}
+
+async function refresh(){
+  // agents
+  const a = await fetchJSON(base + "/?cmd=agents");
+  const grid = document.getElementById("agentGrid");
+  grid.innerHTML = "";
+  if (a && a.ok && a.agents) {
+    const agents = a.agents;
+    for (const id of Object.keys(agents)) {
+      const ag = agents[id];
+      const div = document.createElement("div");
+      div.className = "card";
+      const last = ag.last_seen || ag.lastSeen || "";
+      const status = (ag.status||"offline").toLowerCase();
+      const cls = status === "online" ? "ok" : (status === "degraded" ? "warn" : "bad");
+      div.innerHTML = `<div style="display:flex;justify-content:space-between"><div><b>${id}</b> <span style="font-size:12px;color:#9fb6c8">${ag.role||""}</span></div><div>${last}</div></div>
+        <div style="margin-top:6px"><span class="${cls} tile">${(ag.status||"unknown").toUpperCase()}</span></div>
+        <div style="margin-top:8px;font-size:13px">CPU: ${ag.metrics ? (ag.metrics.cpu || "-") : "-"}% &nbsp; MEM: ${ag.metrics ? (ag.metrics.memPercent || "-") : "-"}</div>
+        <div style="margin-top:8px">
+          <button onclick="selectAgent('${id}')">Select</button>
+          <button onclick="healAgent('${id}')">Auto-Heal</button>
+        </div>
+        <div id="ag-${id}" style="margin-top:6px;font-size:12px;color:#9fb6c8"></div>`;
+      grid.appendChild(div);
+    }
+  } else {
+    grid.innerHTML = "<div class='card'>No agents found</div>";
+  }
+}
+
+// console append
+function logConsole(txt){
+  const c = document.getElementById("console");
+  c.innerText = (new Date().toLocaleTimeString()) + " - " + txt + "\n" + c.innerText;
+}
+
+// SSE connect for live metrics
+let es;
+function startSSE(){
+  try{
+    if (es) es.close();
+    es = new EventSource(base + "/stream");
+    es.onopen = ()=> logConsole("SSE stream open");
+    es.onerror = ()=> logConsole("SSE stream error/disconnected");
+    es.onmessage = (ev) => {
+      try {
+        const d = JSON.parse(ev.data);
+        // optionally update top-level tiles or detect auto-heal conditions
+        // for simple log:
+        logConsole("METRICS: cpu=" + (d.cpuPercent||d.cpu) + "% mem=" + (d.memPercent||d.mem));
+      } catch(e){}
+    }
+  } catch(e){
+    logConsole("SSE init failed: " + e.message);
+  }
+}
+
+// select & heal helpers
+let selectedAgent = null;
+function selectAgent(id){ selectedAgent = id; document.getElementById("procTree").innerText = "Selected: " + id; }
+async function healAgent(id){
+  logConsole("Requesting auto-heal for " + id);
+  try {
+    // call server-side autoheal via post to agent-autoheal.ps1 (via fw start as example)
+    const r = await fetch(base + "/?cmd=status"); // just ping (no direct ad-hoc exec)
+    // We call the server's register to show feedback; actual autoheal runs via PS script on host by admin
+    logConsole("Auto-heal requested (client side). Run server-side autoheal script manually if needed.");
+  } catch(e){ logConsole("Heal request failed: " + e.message); }
+}
+
+// send agent message
+async function sendMsg(){
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+  const msg = document.getElementById("msg").value;
+  if (!msg) return alert("Enter a message");
+  try {
+    const r = await fetch(base + "/agent-msg", {
+      method: "POST",
+      headers: { "Content-Type":"application/json" },
+      body: JSON.stringify({ from: from, to: to, msg: msg })
+    });
+    const j = await r.json();
+    if (j.ok) { logConsole("Message sent to " + to); document.getElementById("msg").value = ""; }
+    else logConsole("Message send failed: " + JSON.stringify(j));
+  } catch(e){ logConsole("Send error: " + e.message); }
+}
+
+// process tree stub (fill with system processes via metrics)
+async function updateProcTree(){
+  const m = await fetch(base + "/?cmd=metrics");
+  try {
+    const j = await m.json();
+    const d = j.data;
+    if (d && d.processes) {
+      let txt = "";
+      d.processes.forEach(p => { txt += `${p.pid} : ${p.name} (cpu ${p.cpu} mem ${p.memMb}MB)\n`; });
+      document.getElementById("procTree").innerText = txt;
+    }
+  } catch(e){}
+}
+
+async function runHealSelected(){
+  if (!selectedAgent) return alert("Select an agent first");
+  // instruct server to run local autoheal script (there is no direct endpoint for exec for safety)
+  logConsole("Auto-heal would be run for " + selectedAgent + " (manual server-side script invoked)");
+}
+
+setInterval(refresh, 5000);
+setInterval(updateProcTree, 3000);
+refresh();
+startSSE();
+</script>
+</body>
+</html>

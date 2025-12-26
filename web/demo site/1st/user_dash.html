@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Live Node</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --primary: #00ffff;
+    --accent: #ff00ff;
+    --green: #00ff9d;
+    --glass: rgba(10, 10,40,0.7);
+    --border: rgba(0,255,255,0.35);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #000;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 80%, #0f0033 0%, #000 50%);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .dashboard {
+    padding: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    backdrop-filter: blur(20px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    flex-shrink: 0;
+  }
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    font-size: 0.95rem;
+  }
+  .status-dot {
+    width: 10px; height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow: hidden;
+  }
+
+  .earnings-card {
+    backdrop-filter: blur(30px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(0,255,255,0.15);
+  }
+  .earnings-big {
+    font-size: 4.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--green), #00ff00);
+    -webkit-background-clip: text;
+    color: transparent;
+    line-height: 1;
+  }
+  .per-hour {
+    font-size: 1.5rem;
+    margin-top: 0.8rem;
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    gap: 1rem;
+  }
+  .card {
+    backdrop-filter: blur(20px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .card-title {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .card-value {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .terminal {
+    flex: 1;
+    min-height: 220px;
+    backdrop-filter: blur(20px);
+    background: #000000ee;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    overflow-y: auto;
+    position: relative;
+  }
+  .terminal::before {
+    content: "LIVE ACTIVITY";
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    padding: 0 12px;
+    font-size: 0.75rem;
+    color: var(--primary);
+  }
+
+  footer {
+    text-align: center;
+    opacity: 0.6;
+    font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 1rem;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,255,157,0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(0,255,157,0); }
+  }
+
+  /* Scrollbar styling (mobile friendly) */
+  .terminal::-webkit-scrollbar {
+    width: 6px;
+  }
+  .terminal::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius:  :border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="status">
+      <div class="status-dot"></div>
+      <span>ONLINE • EARNING</span>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <div class="earnings-card">
+      <div class="earnings-big" id="total">$0.00</div>
+      <div>Total Earned (USD)</div>
+      <div class="per-hour" id="rate">$0.37 / hour</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card">
+        <div class="card-title">Node Rank</div>
+        <div class="card-value" id="rank">#127,483</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Uptime</div>
+        <div class="card-value" id="uptime">00:00:00</div>
+      </div>
+      <div class="card">
+        <div class="card">
+        <div class="card-title">Network Share</div>
+        <div class="card-value" id="share">0.00041%</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Jobs Done</div>
+        <div class="card-value" id="jobs">0</div>
+      </div>
+    </div>
+
+    <div class="terminal" id="terminal">
+      <div>> Bridge daemon v3.1.8 started</div>
+      <div>> Connected to 1,847,291 peers</div>
+      <div>> GPU: NVIDIA RTX 4090 detected</div>
+      <div>> Node ID: 0x9f4a2...b8e1</div>
+      <div>> Reward loop active</div>
+    </div>
+
+  </div>
+
+  <footer>
+    BRIDGE AI OS • Non-custodial • Running 24/7 • Withdraw anytime
+  </footer>
+
+</div>
+
+<script>
+  // Earnings (ticking every second)
+  let total = 0;
+  const rate = 0.37; // $/hour
+  setInterval(() => {
+    total += rate / 3600;
+    document.getElementById('total').textContent = '$' + total.toFixed(4);
+  }, 1000);
+
+  // Live terminal feed
+  const terminal = document.getElementById('terminal');
+  const activities = [
+    "AI inference job completed — +$0.47",
+    "Arbitrage trade executed — +$11.20",
+    "Llama-3-70B batch — +$0.89",
+    "Daily bonus claimed — +$4.20",
+    "Render job (8K) finished — +$34.10",
+    "Node upgraded to tier-2 — rate +18%",
+    "Passed node #127,482 — climbing!"
+  ];
+
+  let i = 0;
+  setInterval(() => {
+    const line = document.createElement('div');
+    line.textContent = activities[i % activities.length];
+    i++;
+    terminal.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+  }, 4200);
+
+  // Uptime counter
+  let start = Date.now();
+  setInterval(() => {
+    let sec = Math.floor((Date.now() - start)/1000);
+    let h = String(Math.floor(sec/3600)).padStart(2,'0');
+    let m = String(Math.floor(sec%3600/60)).padStart(2,'0');
+    let s = String(sec%60).padStart(2,'0');
+    document.getElementById('uptime').textContent = `${h}:${m}:${s}`;
+  }, 1000);
+
+  // Rank & jobs
+  setInterval(() => {
+    let rank = parseInt(document.getElementById('rank').textContent.replace(/\D/g,''));
+    document.getElementById('rank').textContent = '#' + --rank.toLocaleString();
+    let jobs = parseInt(document.getElementById('jobs').textContent);
+    document.getElementById('jobs').textContent = jobs + Math.floor(Math.random()*2)+1;
+  }, 9000);
+</script>
+</body>
+</html>

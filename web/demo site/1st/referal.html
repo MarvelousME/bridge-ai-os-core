@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Affiliate Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   GLOBAL THEME
+=========================================================== */
+:root {
+  --bg: #000;
+  --primary: #00fff2;
+  --accent: #ff00f7;
+  --green: #00ff9d;
+  --purple: #a200ff;
+  --glass: rgba(10, 10, 45, 0.75);
+  --border: rgba(0, 255, 255, 0.35);
+  --shadow: 0 0 55px rgba(0,255,255,0.22);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #000;
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ===========================================================
+   BACKGROUND FX
+=========================================================== */
+.neon-orb {
+  position:fixed;
+  width:1000px;
+  height:1000px;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, var(--primary) 0%, transparent 70%);
+  filter:blur(150px);
+  opacity:0.14;
+  z-index:0;
+  animation:pulse 10s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  0% { transform:translate(-50%,-50%) scale(0.9); opacity:0.10; }
+  100% { transform:translate(-50%,-50%) scale(1.25); opacity:0.20; }
+}
+
+.grid {
+  position:fixed;
+  inset:0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px);
+  opacity:0.12;
+  z-index:0;
+  pointer-events:none;
+}
+
+.holo {
+  position:fixed;
+  width:650px; height:650px;
+  top:47%; left:50%;
+  transform:translate(-50%,-50%) rotateX(65deg);
+  opacity:0.09;
+  animation:spin 30s linear infinite;
+  z-index:0;
+}
+@keyframes spin {
+  from { transform:translate(-50%,-50%) rotateX(65deg) rotateZ(0deg); }
+  to   { transform:translate(-50%,-50%) rotateX(65deg) rotateZ(360deg); }
+}
+.ring {
+  position:absolute;
+  width:100%; height:100%;
+  border:1px solid var(--primary);
+  border-radius:50%;
+}
+
+/* ===========================================================
+   LAYOUT
+=========================================================== */
+.container {
+  width:100%;
+  max-width:1400px;
+  margin:0 auto;
+  padding:2rem;
+  position:relative;
+  z-index:5;
+}
+
+/* ===========================================================
+   HEADER
+=========================================================== */
+header {
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:20px;
+  backdrop-filter:blur(25px);
+  padding:1.6rem 2.4rem;
+  box-shadow:var(--shadow);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:3rem;
+}
+
+.logo {
+  font-size:2.7rem;
+  font-weight:700;
+  background:linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.rank {
+  background:var(--purple);
+  color:#000;
+  padding:0.8rem 1.6rem;
+  border-radius:50px;
+  font-weight:700;
+  box-shadow:0 0 40px rgba(162,0,255,0.5);
+}
+
+/* ===========================================================
+   METRIC CARDS
+=========================================================== */
+.grid {
+  margin-top:1rem;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:2rem;
+}
+
+.card {
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:2.2rem;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(22px);
+}
+
+.big-num {
+  font-size:4rem;
+  font-weight:700;
+  background:linear-gradient(90deg, var(--green), #00ff00);
+  -webkit-background-clip:text;
+  color:transparent;
+  line-height:1;
+  text-shadow:0 0 40px rgba(0,255,0,0.35);
+}
+
+.label {
+  margin-top:0.7rem;
+  opacity:0.8;
+  font-size:1.1rem;
+}
+
+/* ===========================================================
+   REFERRAL LINK BOX
+=========================================================== */
+.ref-box {
+  margin-top:3rem;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:25px;
+  padding:3rem;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.ref-link {
+  margin:1.4rem auto;
+  background:#000c;
+  padding:1.4rem;
+  border-radius:14px;
+  font-family:'JetBrains Mono', monospace;
+  border:2px dashed var(--primary);
+  font-size:1.3rem;
+  color:var(--primary);
+  word-break:break-all;
+}
+
+/* Buttons */
+.btn {
+  padding:1rem 3rem;
+  border:none;
+  border-radius:50px;
+  font-size:1.3rem;
+  font-weight:700;
+  background:linear-gradient(45deg, var(--primary), var(--accent));
+  color:#000;
+  cursor:pointer;
+  transition:0.3s;
+  margin:0.5rem;
+  box-shadow:0 0 60px rgba(0,255,255,0.25);
+}
+.btn:hover { transform:scale(1.1); }
+
+/* ===========================================================
+   LEADERBOARD
+=========================================================== */
+.leader {
+  margin-top:4rem;
+}
+
+.leader h2 {
+  font-size:2.4rem;
+  margin-bottom:1rem;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-family:'JetBrains Mono', monospace;
+}
+
+th, td {
+  padding:1rem 1rem;
+  border-bottom:1px solid rgba(0,255,255,0.15);
+}
+
+th {
+  background:rgba(0,255,255,0.07);
+}
+
+tr:hover {
+  background:rgba(255,0,255,0.05);
+  cursor:pointer;
+}
+
+.you {
+  background:rgba(0,255,157,0.14) !important;
+  border-left:4px solid var(--green);
+  font-weight:600;
+}
+
+/* ===========================================================
+   TERMINAL
+=========================================================== */
+.terminal {
+  margin-top:4rem;
+  background:#000d;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:2rem;
+  font-family:'JetBrains Mono', monospace;
+  height:300px;
+  overflow-y:auto;
+  color:var(--green);
+  box-shadow:var(--shadow);
+}
+</style>
+</head>
+
+<body>
+
+<div class="neon-orb"></div>
+<div class="grid"></div>
+
+<div class="holo">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div>
+</div>
+
+<div class="container">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="rank">DIAMOND AFFILIATE — TOP 0.1%</div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="big-num" id="totalEarned">$41,284.71</div><div class="label">Total Earnings</div></div>
+    <div class="card"><div class="big-num" id="thisMonth">$9,847.22</div><div class="label">This Month</div></div>
+    <div class="card"><div class="big-num" id="referrals">1,284</div><div class="label">Active Referrals</div></div>
+    <div class="card"><div class="big-num" id="pending">$2,104.00</div><div class="label">Pending</div></div>
+  </div>
+
+  <!-- REF BOX -->
+  <div class="ref-box">
+    <h2 style="font-size:2.2rem;">Your Permanent Referral Link</h2>
+
+    <div class="ref-link" id="refLink">https://bridgeai.to/ref/9f4a2b8e1-diamond</div>
+
+    <button class="btn" onclick="copy()">COPY LINK</button>
+    <button class="btn" onclick="tweet()">SHARE ON X/TWITTER</button>
+
+    <p style="margin-top:1.5rem;font-size:1.4rem;opacity:0.85;">
+      Diamond Tier: <strong>30% lifetime</strong> of all referral earnings
+    </p>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="leader">
+    <h2>Live Leaderboard — Weekly Top 10</h2>
+
+    <table>
+      <tr><th>Rank</th><th>Affiliate</th><th>Referrals</th><th>Earnings</th></tr>
+      <tr><td>1</td><td>@crypto_king</td><td>4,821</td><td>$94,281</td></tr>
+      <tr><td>2</td><td>@degenwhale</td><td>3,109</td><td>$67,442</td></tr>
+      <tr class="you"><td>3</td><td>YOU • 9f4a2b…</td><td>1,284</td><td>$41,284</td></tr>
+      <tr><td>4</td><td>@ai_maxi</td><td>1,102</td><td>$38,921</td></tr>
+      <tr><td>5</td><td>@nodefarmer</td><td>987</td><td>$34,105</td></tr>
+    </table>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal" id="terminal">
+    <div>Referral #1,284 installed — +$18.40/day</div>
+    <div>@solana_dev joined — +$94.20 this week</div>
+    <div>Diamond bonus claimed — +$5,000</div>
+  </div>
+
+</div>
+
+<script>
+/* ===========================================================
+   COPY BUTTON
+=========================================================== */
+function copy() {
+  navigator.clipboard.writeText('https://bridgeai.to/ref/9f4a2b8e1-diamond');
+  alert("Referral link copied — earn 30% lifetime!");
+}
+
+/* ===========================================================
+   SHARE
+=========================================================== */
+function tweet() {
+  const t="I'm earning $9k+/month with BRIDGE AI OS affiliate program. Passive income from referrals + AI compute rewards. Free to join: https://bridgeai.to/ref/9f4a2b8e1-diamond";
+  open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(t)}`);
+}
+
+/* ===========================================================
+   LIVE COUNTERS & TERMINAL
+=========================================================== */
+function addLog(msg){
+  const term = document.getElementById("terminal");
+  const line = document.createElement("div");
+  line.textContent = msg;
+  term.appendChild(line);
+  term.scrollTop = term.scrollHeight;
+}
+
+setInterval(()=>{
+  const logs=[
+    "New referral installed — +$41.80/day",
+    "Referral reached Gold tier — +$2,000 bonus",
+    "Weekly payout — +$1,447",
+    "You hit 1,300 referrals!",
+    "New referral from Singapore — +$89/day"
+  ];
+  addLog(logs[Math.floor(Math.random()*logs.length)]);
+},7000);
+
+setInterval(()=>{
+  // increase referrals
+  if(Math.random()>0.7){
+    let r = parseInt(document.getElementById("referrals").textContent);
+    r++;
+    document.getElementById("referrals").textContent = r;
+    addLog("Referral registered — +$0.47/day");
+  }
+},6000);
+</script>
+
+</body>
+</html>

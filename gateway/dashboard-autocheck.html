@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI — Auto Check Status</title>
+<style>
+body { font-family: Arial; background:#111; color:#eee; padding:20px; }
+h1 { color:#00eaff; }
+.box { background:#222; padding:12px; margin:10px 0; border-radius:6px; }
+.ok { color:#00ff88; }
+.fail { color:#ff4444; }
+</style>
+</head>
+<body>
+<h1>BRIDGE AI Auto-Check Dashboard</h1>
+
+<div class="box">
+    <b>Command Server:</b> <span id="serverStatus">Checking...</span>
+</div>
+
+<div class="box">
+    <b>Agent Routing:</b> <span id="routeStatus">Checking...</span>
+</div>
+
+<div class="box">
+    <b>FirewallAgents:</b> <span id="fwStatus">Checking...</span>
+</div>
+
+<script>
+async function check(url) {
+    try {
+        const r = await fetch(url);
+        if (!r.ok) return false;
+        const j = await r.json();
+        return j;
+    } catch(e){ return false; }
+}
+
+async function update() {
+    // command server test
+    let s = await check("http://127.0.0.1:8081/?cmd=status");
+    document.getElementById("serverStatus").innerHTML =
+        s ? "<span class='ok'>ONLINE</span>" : "<span class='fail'>OFFLINE</span>";
+
+    // routing test
+    let r = await check("http://127.0.0.1:8081/?cmd=route-test");
+    document.getElementById("routeStatus").innerHTML =
+        r && r.ok ? "<span class='ok'>PASS</span>" : "<span class='fail'>FAIL</span>";
+
+    // firewall agent state
+    let f = await check("http://127.0.0.1:8081/?cmd=fw-status");
+    document.getElementById("fwStatus").innerHTML =
+        f && f.running ?
+        "<span class='ok'>RUNNING</span>" :
+        "<span class='fail'>STOPPED</span>";
+}
+
+setInterval(update, 2000);
+update();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BRIDGE AI OS — Upliftment & Learning Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background:#000; color:#fff; }
+    .glow { text-shadow: 0 0 30px #00ffff; }
+    .orb { background:radial-gradient(circle at 30% 30%, #00ffff, #ff00ff, transparent 70%); filter:blur(120px); opacity:0.4; }
+    .card { backdrop-filter:blur(20px); background:rgba(10,10,40,0.6); border:1px solid rgba(0,255,255,0.3); }
+    .profit { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{ opacity:1 } 50%{ opacity:0.7 } }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+  <!-- Background Orb -->
+  <div class="fixed inset-0 orb -z-10"></div>
+
+  <div class="max-w-7xl mx-auto p-6">
+
+    <!-- Header -->
+    <div class="text-center py-12">
+      <h1 class="text-6xl md:text-8xl font-black bg-gradient-to-r from-cyan-400 via-pink-400 to-green-400 bg-clip-text text-transparent glow">
+        BRIDGE UPLIFTMENT
+      </h1>
+      <p class="text-2xl md:text-4xl mt-6 text-cyan-300">Health • Education • Joy • Future</p>
+      <p class="text-xl mt-4 text-gray-300">Every node helps lift a life. Yours is already changing the world.</p>
+    </div>
+
+    <!-- Live Impact Counters -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 my-16">
+      <div class="card rounded-3xl p-8 text-center profit">
+        <p class="text-5xl md:text-7xl font-black text-green-400" id="meals">1,284,102</p>
+        <p class="text-xl mt-2 text-gray-300">Meals Provided</p>
+      </div>
+      <div class="card rounded-3xl p-8 text-center profit">
+        <p class="text-5xl md:text-7xl font-black text-cyan-400" id="schools">847</p>
+        <p class="text-xl mt-2 text-gray-300">Schools Funded</p>
+      </div>
+      <div class="card rounded-3xl p-8 text-center profit">
+        <p class="text-5xl md:text-7xl font-black text-pink-400" id="kids">42,391</p>
+        <p class="text-xl mt-2 text-gray-300">Children Educated</p>
+      </div>
+      <div class="card rounded-3xl p-8 text-center profit">
+        <p class="text-5xl md:text-7xl font-black text-yellow-400" id="trees">3,847,291</p>
+        <p class="text-xl mt-2 text-gray-300">Trees Planted</p>
+      </div>
+    </div>
+
+    <!-- Four Pillars -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 my-20">
+
+      <!-- Health Center -->
+      <div class="card rounded-3xl p-10 text-center hover:border-cyan-500 transition">
+        <i data-lucide="heart" class="w-20 h-20 mx-auto text-red-400 mb-6"></i>
+        <h3 class="text-3xl font-bold text-red-400 mb-4">Health Center</h3>
+        <p class="text-gray-300 mb-6">Your node funds clean water, vaccines, and mobile clinics in Africa & Asia.</p>
+        <p class="text-5xl font-black text-green-400">+$1.20</p>
+        <p class="text-gray-400">per day per node → real medical care</p>
+      </div>
+
+      <!-- Learning Center -->
+      <div class="card rounded-3xl p-10 text-center hover:border-purple-500 transition">
+        <i data-lucide="graduation-cap" class="w-20 h-20 mx-auto text-purple-400 mb-6"></i>
+        <h3 class="text-3xl font-bold text-purple-400 mb-4">Learning Center</h3>
+        <p class="text-gray-300 mb-6">Free tablets, solar schools, and AI tutors for children who never had electricity.</p>
+        <p class="text-5xl font-black text-green-400">+$0.87</p>
+        <p class="text-gray-400">per day per node → education forever</p>
+      </div>
+
+      <!-- Fun Center -->
+      <div class="card rounded-3xl p-10 text-center hover:border-pink-500 transition">
+        <i data-lucide="gamepad-2" class="w-20 h-20 mx-auto text-pink-400 mb-6"></i>
+        <h3 class="text-3xl font-bold text-pink-400 mb-4">Fun Center</h3>
+        <p class="text-gray-300 mb-6">Gaming PCs, VR, playgrounds, and sports fields — because joy is a human right.</p>
+        <p class="text-5xl font-black text-green-400">+$0.63</p>
+        <p class="text-gray-400">per day per node → childhood restored</p>
+      </div>
+
+      <!-- Future Center -->
+      <div class="card rounded-3xl p-10 text-center hover:border-yellow-500 transition">
+        <i data-lucide="rocket" class="w-20 h-20 mx-auto text-yellow-400 mb-6"></i>
+        <h3 class="text-3xl font-bold text-yellow-400 mb-4">Future Center</h3>
+        <p class="text-gray-300 mb-6">Reforestation, solar farms, and scholarships for the next generation of builders.</p>
+        <p class="text-5xl font-black text-green-400">+$0.94</p>
+        <p class="text-gray-400">per day per node → planet healed</p>
+      </div>
+    </div>
+
+    <!-- Live Feed of Real Impact -->
+    <div class="card rounded-3xl p-10 mt-20">
+      <h2 class="text-4xl font-bold text-center text-cyan-400 mb-8 text-center">
+        Live Impact Feed — Powered by Your Node
+      </h2>
+      <div id="feed" class="space-y-4 text-lg font-mono"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center py-16 text-gray-400">
+      <p class="text-2xl">You are not just earning money.</p>
+      <p class="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-pink-400 bg-clip-text text-transparent mt-4">
+        You are changing lives — every second your node runs.
+      </p>
+    </div>
+  </div>
+
+<script>
+lucide.createIcons();
+
+const messages = [
+  "Node in Germany just funded 12 school meals in Kenya",
+  "Your RTX 4090 paid for a child's malaria net tonight",
+  "1,284 new meals delivered in Nigeria — thanks to the network",
+  "Tree #3,847,292 planted in Brazil because of you",
+  "Village in India just received clean water filters",
+  "10 children in Philippines now have solar tablets",
+  "Playground finished in Ghana — kids playing today",
+  "Medical clinic restocked in Uganda — 400 patients helped",
+  "Scholarship awarded to girl in Pakistan — she starts coding tomorrow",
+  "Your node just paid for a child's entire year of school"
+];
+
+let i = 0;
+setInterval(() => {
+  const line = document.createElement('div');
+  line.className = "profit";
+  line.innerHTML = `<span class="text-cyan-400">[LIVE]</span> ${messages[i % messages.length]}`;
+  document.getElementById('feed').prepend(line);
+  i++;
+
+  // Live counters
+  document.getElementById('meals').textContent = (1284102 + i*47).toLocaleString();
+  document.getElementById('schools').textContent = 847 + Math.floor(i/10);
+  document.getElementById('kids').textContent = (42391 + i*3).toLocaleString();
+  document.getElementById('trees').textContent = (3847291 + i*28).toLocaleString();
+}, 3800);
+</script>
+
+</body>
+</html>

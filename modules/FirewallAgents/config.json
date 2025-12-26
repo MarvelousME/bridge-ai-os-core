@@ -1,0 +1,7 @@
+{
+  "agent_interval_seconds": 30,
+  "log_path": "../../logs/firewall_agents.log",
+  "auto_heal": true,
+  "allowed_ports": [22, 80, 443, 8080],
+  "blocked_ip_list": []
+}

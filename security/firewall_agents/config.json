@@ -1,0 +1,25 @@
+﻿{
+  "rulePrefix": "BRIDGE_AI_OS_PORT_",
+  "managedPorts": [8081],
+  "patrolIntervalMinutes": 5,
+  "auditWindowHours": 24,
+  "maxSuspiciousRules": 5,
+  "alert": {
+    "enabled": false,
+    "slackWebhook": "https://hooks.slack.com/services/REPLACE/THIS/WEBHOOK",
+    "smtp": {
+      "enabled": false,
+      "server": "smtp.example.com",
+      "port": 587,
+      "from": "bridge@local",
+      "to": "ops@local",
+      "username": "",
+      "password": ""
+    }
+  },
+  "healer": {
+    "enabled": false,
+    "autoFix": false,
+    "cooldownMinutes": 10
+  }
+}
