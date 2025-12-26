@@ -1,0 +1,15 @@
+{
+  "site_name": "Bridge AI OS",
+  "theme": "dark",
+  "features": {
+    "payments": true,
+    "users": true,
+    "content": true,
+    "ai": true,
+    "compute": true
+  },
+  "ui": {
+    "theme_options": ["dark","light","midnight"],
+    "logo": ""
+  }
+}

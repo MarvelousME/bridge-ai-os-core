@@ -1,0 +1,2 @@
+﻿Write-Host "[GATEWAY] Stopping Gateway..." -ForegroundColor Yellow
+Add-Content -Path "C:\BRIDGE_AI_OS\gateway\logs\gateway.log" -Value "STOP: $(Get-Date)"

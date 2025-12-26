@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Analytics Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;--primary:#00ffff;--accent:#ff00ff;--green:#00ff9d;--glass:rgba(10,10,45,0.8);
+    --border:rgba(0,255,255,0.35);--purple:#c800ff;--orange:#ff6a00;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);color:white;font-family:'Space Grotesk',sans-serif;
+    min-height:100dvh;background:radial-gradient(circle at 50% 10%,#1a0033 0%,#000 70%);
+  }
+  .container{max-width:1400px;margin:0 auto;padding:1.5rem;}
+
+  header{
+    display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2rem;
+    backdrop-filter:blur(20px);background:var(--glass);border:1px solid var(--border);
+    border-radius:20px;margin-bottom:2rem;
+  }
+  .logo{font-size:2.6rem;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--accent));
+    -webkit-background-clip:text;color:transparent;}
+  .live{
+    display:flex;align-items:center;gap:10px;color:var(--green);font-family:'JetBrains Mono',monospace;
+    font-size:1.1rem;
+  }
+  .dot{
+    width:12px;height:12px;background:var(--green);border-radius:50%;
+    box-shadow:0 0 20px var(--green);animation:pulse 1.5s infinite;
+  }
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.8rem;margin-bottom:2rem;
+  }
+  .card{
+    backdrop-filter:blur(30px);background:var(--glass);border:1px solid var(--border);
+    border-radius:20px;padding:2rem;box-shadow:0 0 60px rgba(0,255,255,0.12);
+  }
+  .title{font-size:1.1rem;opacity:0.8;margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px;}
+  .value{
+    font-size:3.8rem;font-weight:700;line-height:1;
+    background:linear-gradient(90deg,var(--primary),var(--accent));
+    -webkit-background-clip:text;color:transparent;
+  }
+
+  .chart{
+    height:240px;background:rgba(0,255,255,0.05);border-radius:16px;position:relative;overflow:hidden;
+  }
+  .bar{
+    position:absolute;bottom:0;width:14%;background:linear-gradient(to top,var(--primary),var(--accent));
+    animation:grow 2s ease-out forwards;opacity:0.9;
+  }
+  .label{
+    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:white;
+  }
+
+  .terminal{
+    margin-top:2rem;background:#000000ee;border:1px solid var(--border);border-radius:16px;
+    padding:2rem;font-family:'JetBrains Mono',monospace;color:var(--green);
+    max-height:380px;overflow-y:auto;line-height:1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">BRIDGE AI OS</div>
+    <div class="live"><div class="dot"></div> LIVE GLOBAL ANALYTICS</div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="title">Total Network Nodes</div><div class="value" id="nodes">1,847,291</div></div>
+    <div class="card"><div class="title">Network Hashrate</div><div class="value" id="hash">8.31 EH/s</div></div>
+    <div class="card"><div class="title">Total Paid Out</div><div class="value">$128.4M</div></div>
+    <div class="card"><div class="title">Active Users</div><div class="value" id="users">1,284,102</div></div>
+    <div class="card"><div class="title">Avg Daily Earnings</div><div class="value">$41.20</div></div>
+    <div class="card"><div class="title">Uptime</div><div class="value">99.98%</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="title">Earnings This Week (USD)</div>
+      <div class="chart" id="weekChart"></div>
+    </div>
+    <div class="card">
+      <div class="title">New Nodes Per Hour</div>
+      <div class="chart" id="hourChart"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="title">Top Countries (Live)</div>
+      <div style="margin-top:1rem;">
+        <div style="display:flex;justify-content:space-between;margin:0.8rem 0;"><span>USA</span><span style="color:var(--green);">387K nodes</span></div>
+        <div style="display:flex;justify-content:space-between;margin:0.8rem 0;"><span>Germany</span><span style="color:var(--green);">214K</span></div>
+        <div style="display:flex;justify-content:space-between;margin:0.8rem 0;"><span>Nigeria</span><span style="color:var(--orange);">189K</span></div>
+        <div style="display:flex;justify-content:space-between;margin:0.8rem 0;"><span>India</span><span style="color:var(--primary);">176K</span></div>
+        <div style="display:flex;justify-content:space-between;margin:0.8rem 0;"><span>Brazil</span><span style="color:var(--accent);">142K</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Your Node Performance</div>
+      <div style="margin:2rem 0;font-size:2.4rem;color:var(--green);font-weight:600;">
+        $1,847.22 <span style="font-size:1.2rem;">this month</span>
+      </div>
+      <div style="color:var(--primary);font-family:'JetBrains Mono';">
+        Rank: <strong>#12,847</strong> • Tier: Diamond • GPU: RTX 4090
+      </div>
+    </div>
+  </div>
+
+  <div class="terminal" id="terminal">
+    <div>Node 0x8f1b... joined from Lagos — +47 nodes in 60s</div>
+    <div>New cluster activated — São Paulo, Brazil (127 nodes)</div>
+    <div>Network payout milestone: $128,400,000 distributed</div>
+    <div>Hashrate peak: 8.31 EH/s — new all-time high</div>
+    <div>User in Kenya just crossed $10K lifetime earnings</div>
+  </div>
+
+</div>
+
+<script>
+// Animated counters
+setInterval(() => {
+  if(Math.random() > 0.5){
+    let n = parseInt(document.getElementById('nodes').textContent.replace(/,/g,''));
+    n += Math.floor(Math.random()*2400 + 800);
+    document.getElementById('nodes').textContent = n.toLocaleString();
+  }
+  if(Math.random() > 0.6){
+    let h = parseFloat(document.getElementById('hash').textContent);
+    h += 0.01;
+    document.getElementById('hash').textContent = h.toFixed(2) + ' EH/s';
+  }
+}, 4000);
+
+// Week chart
+function createBar(chartId, heights) {
+  const chart = document.getElementById(chartId);
+  chart.innerHTML = '';
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  heights.forEach((h,i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = h + '%';
+    bar.style.left = (i*15+5) + '%';
+    bar.style.animationDelay = (i*0.2)+'s';
+    const label = document.createElement('div');
+    label.className = 'label';
+    label.textContent = days[i];
+    bar.appendChild(label);
+    chart.appendChild(bar);
+  });
+}
+createBar('weekChart', [42,58,73,88,95,82,99]);
+createBar('hourChart', [65,72,81,88,92,96,99,94,89,85,79,83]);
+
+// Live terminal
+const logs = [
+  "New node cluster — Cape Town (89 nodes)",
+  "Render job payout wave — +$847,102 distributed",
+  "Hashrate record broken again — 8.32 EH/s",
+  "1,850,000 nodes milestone approaching...",
+  "User from Indonesia just hit $50K total earnings",
+  "Arbitrage agent fleet executed $2.1M volume"
+];
+let i=0;
+setInterval(() => {
+  const line=document.createElement('div');
+  line.textContent = logs[i%logs.length]; i++;
+  document.getElementById('terminal').appendChild(line);
+  document.getElementById('terminal').scrollTop = document.getElementById('terminal').scrollHeight;
+}, 5500);
+
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,255,157,0.7);}70%{box-shadow:0 0 0 20px rgba(0,255,157,0);}}
+@keyframes grow{from{height:0}to{height:var(--h)}}
+</style>
+</body>
+</html>

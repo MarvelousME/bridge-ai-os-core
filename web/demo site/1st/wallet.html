@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Connect Wallet & Start Earning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --primary: #00ffff;
+    --accent: #ff00ff;
+    --green: #00ff9d;
+    --glass: rgba(12, 12, 40, 0.75);
+    --border: rgba(0, 255, 255, 0.4);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #000;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 30% 70%, #0f0a30 0%, #000 60%);
+    padding: 1rem;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 520px;
+    backdrop-filter: blur(32px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 0 100px rgba(0,255,255,0.25);
+    animation: float 10s infinite ease-in-out;
+  }
+
+  .logo {
+    width: 90px; height: 90px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #000;
+    box-shadow: 0 0 60px rgba(0,255,255,0.7);
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    text-align: center;
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    opacity: 0.85;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+  }
+
+  .input-group {
+    margin-bottom: 1.8rem;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-size: 0.95rem;
+    color: var(--primary);
+    font-weight: 500;
+  }
+  input, select {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(0,255,255,0.4);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 1.4rem;
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    color: #000;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    box-shadow: 0 0 80px rgba(0,255,255,0.6);
+    transition: all 0.4s;
+  }
+  .btn:hover { transform: translateY(-4px) scale(1.02); }
+  .btn:active { transform: translateY(1px); }
+
+  .terminal {
+    margin-top: 2rem;
+    background: #000000dd;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  .warning {
+    background: rgba(255,0,255,0.1);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 0.9rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    color: #ff99ff;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">B</div>
+  <h1>Connect Wallet</h1>
+  <p class="subtitle">
+    Your node is ready. Link a wallet to start receiving<br>automatic daily payouts (USDC, USDT, ETH, BTC).
+  </p>
+
+  <div class="input-group">
+    <label>Choose Network</label>
+    <select id="network">
+      <option>Ethereum Mainnet</option>
+      <option>Base</option>
+      <option>Solana</option>
+      <option>Polygon</option>
+      <option>Bitcoin</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label>Payout Address (0x… or bc1… or sol…)</label>
+    <input type="text" id="address" placeholder="Enter your wallet address" autocomplete="off">
+  </div>
+
+  <div class="warning">
+    Never enter a private key or seed phrase. We only need your public address.
+  </div>
+
+  <button class="btn" id="connectBtn">
+    CONNECT & START EARNING">
+    CONNECT & START EARNING
+  </button>
+
+  <div class="terminal" id="terminal">
+    <div>Bridge daemon v3.1.8 — waiting for wallet</div>
+    <div>Node ID: 0x9f4a2...b8e1</div>
+    <div>GPU: RTX 4090 detected</div>
+    <div>Status: Ready to earn</div>
+  </div>
+</div>
+
+<script>
+const btn = document.getElementById('connectBtn');
+const terminal = document.getElementById('terminal');
+
+const logs = [
+  "Wallet detected — verifying on-chain...",
+  "Signature request approved",
+  "Node authenticated on mesh network",
+  "Reward stream activated — $0.37/hr",
+  "First payout scheduled in 24h",
+  "You are now earning passively"
+];
+
+btn.addEventListener('click', () => {
+  const address = document.getElementById('address').value.trim();
+  if (!address || address.length < 20) {
+    alert("Please enter a valid wallet address");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "CONNECTING...";
+
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i < logs.length) {
+      const line = document.createElement('div');
+      line.textContent = logs[i];
+      terminal.appendChild(line);
+      terminal.scrollTop = terminal.scrollHeight;
+      i++;
+    } else {
+      clearInterval(interval);
+      setTimeout(() => {
+        alert("Wallet connected!\n\nYour node is now LIVE and earning.\nDashboard opening...");
+        // Redirect to the live dashboard
+        window.location.href = "dashboard.html";
+      }, 800);
+    }
+  }, 1200);
+});
+</script>
+</body>
+</html>

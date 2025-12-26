@@ -1,0 +1,34 @@
+{
+  "test-node": {
+    "id": "test-node",
+    "role": "worker",
+    "status": "online"
+  },
+  "node-99": {
+    "id": "node-99",
+    "role": "bossbot",
+    "status": "active"
+  },
+  "installer-test": {
+    "status": "online",
+    "id": "installer-test",
+    "role": "installer"
+  },
+  "node-1": {
+    "id": "node-1",
+    "role": "worker",
+    "status": "online",
+    "last_seen": "2025-11-21T11:07:39"
+  },
+  "node-test": {
+    "id": "node-test",
+    "role": "worker",
+    "status": "online",
+    "lastSeen": "2025-11-21T12:21:49"
+  },
+  "auto-test": {
+    "id": "auto-test",
+    "role": "worker",
+    "status": "online"
+  }
+}

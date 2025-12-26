@@ -1,0 +1,9 @@
+﻿{
+    "engine":  {
+                   "version":  "1.0.0",
+                   "created":  "2025-11-20 20:16:04",
+                   "mode":  "minimal",
+                   "modulesPath":  "C:\\BRIDGE_AI_OS\\modules",
+                   "port":  "8081"
+               }
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE BRIDGE AI OS – First Run Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:#0B0B0D; --accent:#E6B61E; --text:#EAEAEA; --muted:#7A7A7A;
+  }
+  body {
+    margin:0; background:var(--bg); font-family:Inter, sans-serif; color:var(--text);
+  }
+
+  /* Screen container */
+  .screen {
+    min-height:100vh; display:flex; justify-content:center; align-items:center;
+    flex-direction:column; padding:40px; text-align:center;
+  }
+
+  /* Boot animation */
+  .boot-logo {
+    font-size:40px; font-weight:800; opacity:0; animation:fadeIn 2s forwards;
+  }
+  .boot-line {
+    font-size:16px; color:var(--muted); margin-top:20px; opacity:0;
+    animation:fadeIn 2s 1s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* Dashboard */
+  .dashboard {
+    max-width:900px; width:100%; margin-top:40px;
+    background:rgba(255,255,255,0.05); padding:30px; border-radius:16px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.5);
+    animation:fadeInUp 0.8s ease forwards; opacity:0;
+  }
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .tile-container {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:20px; margin-top:30px;
+  }
+  .tile {
+    background:#151515; padding:20px; border-radius:14px; text-align:left;
+    border:1px solid #222; transition:0.25s;
+  }
+  .tile:hover {
+    transform:translateY(-5px);
+    border-color:var(--accent);
+  }
+  .tile-title {
+    color:var(--accent); font-weight:700; margin-bottom:6px; font-size:18px;
+  }
+  .tile-desc {
+    color:var(--muted); font-size:14px; line-height:1.5;
+  }
+
+  /* Continue Button */
+  .cta {
+    margin-top:40px; display:inline-block; padding:14px 32px; border-radius:12px;
+    background:var(--accent); color:#000; font-weight:700; text-decoration:none;
+    font-size:18px; transition:.2s;
+  }
+  .cta:hover { transform:translateY(-3px); }
+</style>
+
+</head>
+<body>
+
+<!-- Boot screen -->
+<div class="screen" id="boot">
+  <div class="boot-logo">THE BRIDGE AI OS</div>
+  <div class="boot-line">Initializing multi-agent kernel...</div>
+  <div class="boot-line" style="animation-delay:2.2s;">Loading GEN-X Project Engine...</div>
+  <div class="boot-line" style="animation-delay:3.4s;">Activating BossBots...</div>
+  <div class="boot-line" style="animation-delay:4.5s;">Preparing Dashboard...</div>
+</div>
+
+<!-- Main dashboard (shows after boot) -->
+<div class="screen" id="dashboard" style="display:none;">
+  <h1 style="font-size:48px;font-weight:800;margin-bottom:10px;">Welcome to THE BRIDGE AI OS</h1>
+  <p style="color:var(--muted);">Your autonomous multi-agent operating system is now ready.</p>
+
+  <div class="dashboard">
+    <h2 style="font-size:26px;margin-bottom:8px;">Core Modules</h2>
+    <div class="tile-container">
+
+      <div class="tile">
+        <div class="tile-title">Multi-Agent Brain</div>
+        <div class="tile-desc">Commander, Worker Bots, BossBots, and real-time self-healing engine.</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-title">GEN-X Builder</div>
+        <div class="tile-desc">Auto-builds apps, creates environments, resolves dependencies instantly.</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-title">AI Toolchain</div>
+        <div class="tile-desc">Debugger, optimizer, documentation engine, and performance tuner.</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-title">Healthcare DApp</div>
+        <div class="tile-desc">Hospital in a Box — secure, modular, blockchain-backed medical OS.</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-title">SOLmate Banking</div>
+        <div class="tile-desc">AI-driven banking engine, identity ledger, Web3 transaction automation.</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-title">Marketing Automation</div>
+        <div class="tile-desc">The Bridge AI — auto content engine, social automation & funnels.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <a class="cta" href="#">Launch Workspace</a>
+</div>
+
+<script>
+  // Show dashboard after boot animation finishes
+  setTimeout(() => {
+    document.getElementById("boot").style.display = "none";
+    document.getElementById("dashboard").style.display = "flex";
+  }, 6000);
+</script>
+
+</body>
+</html>

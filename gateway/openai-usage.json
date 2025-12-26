@@ -1,0 +1,9 @@
+[
+  {
+    "timestamp": "now",
+    "agent": "auto-test",
+    "model": "gpt",
+    "tokens": 5,
+    "cost": 1e-05
+  }
+]

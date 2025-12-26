@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>BRIDGE AI Dashboard (Local)</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial; padding:18px;background:#0f172a;color:#e6eef8}
+    .card{background:#0b1220;padding:14px;border-radius:8px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    button{padding:8px 12px;margin-right:6px;border-radius:6px;border:1px solid #233244;background:#112d3f;color:#dff1ff}
+    pre{background:#071022;padding:8px;border-radius:6px;overflow:auto}
+  </style>
+</head>
+<body>
+  <h2>BRIDGE AI — Local Dashboard</h2>
+  <div class="card">
+    <div><strong>Server</strong></div>
+    <div style="margin-top:8px">
+      <button id="btn-status">Refresh Status</button>
+      <button id="btn-fw-start">FW Start</button>
+      <button id="btn-fw-stop">FW Stop</button>
+      <button id="btn-fw-restart">FW Restart</button>
+      <button id="btn-metrics">CPU / RAM</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div><strong>Outputs</strong></div>
+    <pre id="out" style="height:240px"></pre>
+  </div>
+
+<script>
+const token = 'xjslwYtQTWaVGiuA%2f%2bgZPw%3d%3d';
+async function call(q) {
+  const u = `http://localhost:8081/${q}`;
+  try {
+    const r = await fetch(u);
+    const j = await r.json();
+    return j;
+  } catch(e){
+    return {status:'error',msg:e.toString()};
+  }
+}
+document.getElementById('btn-status').onclick=async()=>{
+  const r = await call('?cmd=status');
+  document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+};
+document.getElementById('btn-fw-start').onclick=async()=>{
+  const r = await call('?cmd=fw-start&token='+encodeURIComponent(token));
+  document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+};
+document.getElementById('btn-fw-stop').onclick=async()=>{
+  const r = await call('?cmd=fw-stop&token='+encodeURIComponent(token));
+  document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+};
+document.getElementById('btn-fw-restart').onclick=async()=>{
+  const r = await call('?cmd=fw-restart&token='+encodeURIComponent(token));
+  document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+};
+document.getElementById('btn-metrics').onclick=async()=>{
+  const r = await call('?cmd=metrics&token='+encodeURIComponent(token));
+  document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+};
+</script>
+</body>
+</html>

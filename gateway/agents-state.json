@@ -1,0 +1,42 @@
+﻿{
+    "commander":  {
+                      "status":  "starting",
+                      "cpu":  0,
+                      "tasks":  0,
+                      "id":  "commander-1",
+                      "lastSeen":  "2025-11-21T10:30:04"
+                  },
+    "autheal":  {
+                    "alerts":  [
+
+                               ],
+                    "mode":  "passive"
+                },
+    "api_agents":  [
+                       {
+                           "status":  "starting",
+                           "lastSeen":  "2025-11-21T10:30:04",
+                           "tokens":  0,
+                           "id":  "api-1",
+                           "calls":  0
+                       }
+                   ],
+    "workerbots":  [
+                       {
+                           "status":  "stopped",
+                           "cpu":  0,
+                           "tasks":  0,
+                           "id":  "worker-1",
+                           "lastSeen":  "2025-11-21T10:30:04"
+                       }
+                   ],
+    "bossbots":  [
+                     {
+                         "status":  "starting",
+                         "cpu":  0,
+                         "tasks":  0,
+                         "id":  "boss-1",
+                         "lastSeen":  "2025-11-21T10:30:04"
+                     }
+                 ]
+}

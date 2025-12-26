@@ -1,0 +1,227 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BRIDGE AI — MILITARY GRID</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{
+      --bg:#07120a; --panel:#0b1b10; --accent:#7fe08b; --muted:#94a78d; --danger:#ff6b6b;
+      font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#021007);color:var(--accent);padding:18px}
+    header{display:flex;align-items:center;gap:12px}
+    h1{margin:0;font-size:20px;color:var(--accent)}
+    .grid{display:grid;grid-template-columns:320px 1fr 420px;gap:12px;margin-top:14px}
+    .card{background:var(--panel);padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .tile{font-size:28px;font-weight:700;color:var(--accent)}
+    button{background:#07230f;border:1px solid rgba(127,224,139,0.12);color:var(--accent);padding:8px 10px;border-radius:6px;cursor:pointer}
+    .list{max-height:320px;overflow:auto;padding:6px;border-radius:6px;background:rgba(0,0,0,0.04)}
+    .agent{padding:8px;border-bottom:1px dashed rgba(127,224,139,0.06);display:flex;justify-content:space-between;align-items:center}
+    .ok{color:var(--accent)} .warn{color:#ffb86b} .off{color:var(--muted)}
+    pre{background:#00120a;color:#c8f7d1;padding:8px;border-radius:6px;overflow:auto;max-height:300px}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:6px;font-size:13px;color:var(--muted)}
+    th{color:var(--accent);font-size:12px;text-transform:uppercase}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BRIDGE AI — AGENT GRID (MILITARY HUD)</h1>
+    <div style="margin-left:12px;color:var(--muted)">Port: 8081 • /stream-events • /agents • /events</div>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT: Controls + Agent Grid -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><strong>Agent Grid</strong></div>
+        <div><button onclick="doRefresh()">Refresh</button></div>
+      </div>
+      <div class="list" id="agentList">Loading agents…</div>
+
+      <div style="margin-top:10px">
+        <strong>Send Bus Event</strong><br>
+        <input id="evAgent" placeholder="agent id" style="padding:6px;margin-top:6px;width:100%"/>
+        <input id="evType" placeholder="event type" style="padding:6px;margin-top:6px;width:100%"/>
+        <textarea id="evPayload" placeholder='payload JSON' style="width:100%;height:80px;margin-top:6px;padding:6px"></textarea>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button onclick="sendEvent()">SEND EVENT</button>
+          <button onclick="sendHeartbeat()">SEND HEARTBEAT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE: Event console + Process tree -->
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>Realtime Event Console</strong></div>
+          <div id="lastTS" style="color:var(--muted)">—</div>
+        </div>
+        <pre id="console">Waiting for stream…</pre>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>Process Tree (Top)</strong></div>
+          <div><button onclick="refreshProcs()">Refresh</button></div>
+        </div>
+        <div id="procArea" style="margin-top:8px"><em style="color:var(--muted)">Loading…</em></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: OpenAI usage / quick actions -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><strong>OpenAI Usage (recent)</strong></div>
+        <div><button onclick="refreshUsage()">Refresh</button></div>
+      </div>
+      <div id="usage" style="margin-top:8px;max-height:340px;overflow:auto"></div>
+
+      <div style="margin-top:12px">
+        <strong>Quick Commands</strong><br>
+        <button onclick="cmd('fw-start')">Start FW</button>
+        <button onclick="cmd('fw-stop')">Stop FW</button>
+        <button onclick="cmd('fw-restart')">Restart FW</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const base = location.protocol + "//127.0.0.1:8081";
+let es;
+
+function doRefresh(){ fetchAgents(); fetchUsage(); refreshProcs(); }
+
+function startStream(){
+  if (es) try{ es.close() }catch{}
+  es = new EventSource(base + "/stream-events");
+  es.onopen = ()=> console.log("SSE open");
+  es.onerror = ()=> console.log("SSE error");
+  es.onmessage = (ev) => {
+    try {
+      const d = JSON.parse(ev.data);
+      document.getElementById("lastTS").innerText = new Date().toLocaleTimeString();
+      // events
+      const recent = (d.events || []).slice(-50).reverse();
+      const hb = (d.heartbeats || []).slice(-30).reverse();
+      const metrics = d.metrics || {};
+      renderConsole(recent, hb);
+      renderAgents(hb);
+      renderProcs(metrics);
+    } catch(e){
+      console.error(e);
+    }
+  }
+}
+startStream();
+
+async function fetchAgents(){
+  try {
+    const r = await fetch(base + "/agents");
+    const j = await r.json();
+    renderAgentList(j.agents || {});
+  } catch(e){}
+}
+
+function renderAgentList(agents){
+  const el = document.getElementById("agentList");
+  el.innerHTML = "";
+  const keys = Object.keys(agents).sort();
+  if (!keys.length) { el.innerHTML = "<div style='color:var(--muted)'>No agents</div>"; return; }
+  keys.forEach(k=>{
+    const a = agents[k];
+    const div = document.createElement("div");
+    div.className = "agent";
+    let statusClass = a.status && a.status.toLowerCase().indexOf("online")>=0 ? "ok" : (a.status && a.status.toLowerCase().indexOf("active")>=0 ? "warn" : "off");
+    div.innerHTML = `<div><strong style="color:var(--accent)">${k}</strong><div style="font-size:12px;color:var(--muted)">${a.role||"-"} • ${a.lastSeen||""}</div></div><div style="text-align:right"><div class="${statusClass}">${a.status||"—"}</div></div>`;
+    el.appendChild(div);
+  });
+}
+
+function renderAgents(hb){
+  // update agents from heartbeat list quick view
+  try {
+    const agents = {};
+    (hb||[]).forEach(h=>{
+      agents[h.id] = agents[h.id] || { id:h.id, status:h.status||"online", lastSeen:h.timestamp };
+      agents[h.id].lastSeen = h.timestamp;
+      agents[h.id].status = h.status || agents[h.id].status;
+    });
+    renderAgentList(agents);
+  } catch(e){}
+}
+
+function renderConsole(events, hbeats){
+  const el = document.getElementById("console");
+  let out = "";
+  if (events && events.length){
+    out += "EVENTS — latest\\n";
+    events.forEach(e=>{
+      out += `[${e.timestamp||""}] ${e.agent||"-"} -> ${e.type||e.event||"-"} ${JSON.stringify(e.payload||"")}\\n`;
+    });
+  }
+  if (hbeats && hbeats.length){
+    out += "\\nHEARTBEATS — latest\\n";
+    hbeats.forEach(h=>{
+      out += `[${h.timestamp||""}] ${h.id||"-"} cpu:${h.cpu||"-"} mem:${h.mem||"-"} status:${h.status||"-"}\\n`;
+    });
+  }
+  el.innerText = out || "No events";
+}
+
+function renderProcs(metrics){
+  const area = document.getElementById("procArea");
+  try {
+    const procs = metrics.processes || [];
+    if (!procs.length){ area.innerHTML = "<div style='color:var(--muted)'>No process data</div>"; return; }
+    let html = "<table><thead><tr><th>PID</th><th>Name</th><th>CPU</th><th>MB</th></tr></thead><tbody>";
+    procs.slice(0,20).forEach(p=>{
+      html += `<tr><td>${p.pid||""}</td><td style="color:var(--accent)">${p.name||""}</td><td>${p.cpu||""}</td><td>${p.memMb||""}</td></tr>`;
+    });
+    html += "</tbody></table>";
+    area.innerHTML = html;
+  } catch(e){ area.innerText = "proc error"; }
+}
+
+async function refreshProcs(){
+  try{
+    const r = await fetch(base + "/?cmd=metrics");
+    const j = await r.json();
+    renderProcs(j.data || {});
+  }catch(e){}
+}
+
+async function fetchUsage(){
+  try {
+    const r = await fetch("openai-usage.json?_=" + Date.now());
+    const arr = await r.json();
+    const el = document.getElementById("usage");
+    el.innerHTML = arr.slice(-20).reverse().map(x=>`<div style="padding:6px;border-bottom:1px dashed rgba(127,224,139,0.04)"><div style="font-size:12px;color:var(--muted)">${x.timestamp||""} • ${x.agent||"-"}</div><div style="color:var(--accent)">${x.model||"-"} • ${(x.cost||0).toFixed(5)}$</div></div>`).join("");
+  } catch(e){ document.getElementById("usage").innerText = "no usage file"; }
+}
+
+async function sendEvent(){
+  const agent = document.getElementById("evAgent").value || "ui";
+  const type = document.getElementById("evType").value || "manual";
+  let p = {};
+  try { p = JSON.parse(document.getElementById("evPayload").value || "{}"); } catch(e){ p = {"raw": document.getElementById("evPayload").value}; }
+  await fetch(base + "/bus-send", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({agent:agent, type:type, payload:p})});
+  alert("event sent");
+}
+
+async function sendHeartbeat(){
+  const agent = document.getElementById("evAgent").value || "ui";
+  await fetch(base + "/heartbeat", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({id:agent, cpu:5, mem:30, status:"online"})});
+  alert("heartbeat sent");
+}
+
+async function cmd(c){ try { const r = await fetch(base + "/?cmd=" + encodeURIComponent(c)); const j = await r.json(); alert(JSON.stringify(j).slice(0,300)); } catch(e){ alert("cmd failed:"+e.message) } }
+
+setInterval(fetchAgents,3000);
+setInterval(fetchUsage,4000);
+fetchAgents(); fetchUsage(); refreshProcs();
+</script>
+</body>
+</html>

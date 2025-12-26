@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Agent Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* --------------------------------------------------------------
+    BRIDGE AI OS — AGENT HUB
+    NEXT-GEN NEON EDITION
+-------------------------------------------------------------- */
+
+:root {
+  --primary:#00ffff;
+  --accent:#ff00ff;
+  --green:#00ff9d;
+  --bg-dark:#050014;
+  --glass:rgba(15,15,40,0.65);
+  --border:rgba(0,255,255,0.3);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:radial-gradient(circle at 25% 0%,#28006a 0%,#000 65%);
+  font-family:'Space Grotesk',sans-serif;
+  color:white;
+  min-height:100vh;
+}
+
+header{
+  text-align:center;
+  padding:2.2rem 1rem;
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  font-size:2.7rem;
+  font-weight:700;
+  letter-spacing:-1px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.tag{
+  opacity:0.8;
+  margin-top:0.5rem;
+}
+
+main{
+  padding:2rem 1.5rem;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+h2{
+  text-align:center;
+  font-size:2.3rem;
+  margin-bottom:0.7rem;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.sub{
+  text-align:center;
+  opacity:0.85;
+  max-width:720px;
+  margin:0 auto 3rem;
+}
+
+.grid{
+  display:grid;
+  gap:2rem;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+}
+
+.agent-card{
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  padding:2rem;
+  border-radius:22px;
+  border:1px solid var(--border);
+  position:relative;
+  cursor:pointer;
+  transition:0.35s;
+  overflow:hidden;
+}
+
+.agent-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 18px 55px rgba(0,255,255,0.25);
+}
+
+.agent-card.enabled{
+  border-color:var(--green);
+  box-shadow:0 0 40px rgba(0,255,157,0.25);
+}
+
+.icon{
+  font-size:2.9rem;
+  opacity:0.95;
+  margin-bottom:0.9rem;
+}
+
+.agent-card h3{
+  color:var(--primary);
+  font-size:1.55rem;
+  margin-bottom:0.5rem;
+}
+
+.desc{
+  font-size:0.97rem;
+  opacity:0.8;
+  line-height:1.55;
+  margin-bottom:1.4rem;
+}
+
+.earn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.25rem;
+  color:var(--green);
+  font-weight:500;
+}
+
+/* Toggle */
+.toggle{
+  position:absolute;
+  top:1.5rem;
+  right:1.5rem;
+  width:62px;
+  height:32px;
+  background:rgba(255,255,255,0.08);
+  border-radius:50px;
+  transition:0.35s;
+}
+.toggle::after{
+  content:'';
+  position:absolute;
+  width:26px;
+  height:26px;
+  top:3px;
+  left:4px;
+  background:#222;
+  border-radius:50%;
+  transition:0.35s;
+}
+.toggle.active{
+  background:var(--green);
+}
+.toggle.active::after{
+  transform:translateX(28px);
+  background:#000;
+}
+
+.terminal{
+  background:#000000dd;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:1.6rem;
+  margin-top:3rem;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--green);
+  max-height:320px;
+  overflow-y:auto;
+  font-size:0.93rem;
+  line-height:1.7;
+}
+
+@media(max-width:650px){
+  h2{font-size:2rem;}
+  .agent-card{padding:1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BRIDGE AI OS</div>
+  <div class="tag">Agent Hub — Activate Your Automated Income Streams</div>
+</header>
+
+<main>
+
+<h2>Choose Your Earning Agents</h2>
+<p class="sub">Toggle any agent on or off. Each runs independently and sends earnings directly to your wallet.</p>
+
+<div class="grid">
+
+  <!-- Render Agent -->
+  <div class="agent-card enabled" onclick="toggleCard(this)">
+    <div class="icon">🧩</div>
+    <h3>Render Agent</h3>
+    <div class="desc">Handles Blender, Unreal Engine, SDXL, and heavy GPU rendering jobs.</div>
+    <div class="earn">+$34 – $127 / day</div>
+    <div class="toggle active"></div>
+  </div>
+
+  <!-- Arbitrage Agent -->
+  <div class="agent-card enabled" onclick="toggleCard(this)">
+    <div class="icon">📈</div>
+    <h3>Arbitrage Agent</h3>
+    <div class="desc">Scans DEX markets and executes profitable arbitrage trades autonomously.</div>
+    <div class="earn">+$18 – $340 / day</div>
+    <div class="toggle active"></div>
+  </div>
+
+  <!-- LLM Agent -->
+  <div class="agent-card" onclick="toggleCard(this)">
+    <div class="icon">🧠</div>
+    <h3>LLM Inference Agent</h3>
+    <div class="desc">Runs Llama-3, Mixtral, Qwen and GPT-style inference workloads.</div>
+    <div class="earn">+$11 – $89 / day</div>
+    <div class="toggle"></div>
+  </div>
+
+  <!-- Privacy Agent -->
+  <div class="agent-card" onclick="toggleCard(this)">
+    <div class="icon">🛡️</div>
+    <h3>Privacy Mesh Agent</h3>
+    <div class="desc">Supports Tor / I2P / Monero privacy services with secure bandwidth.</div>
+    <div class="earn">+$6 – $42 / day</div>
+    <div class="toggle"></div>
+  </div>
+
+  <!-- DePIN Agent -->
+  <div class="agent-card enabled" onclick="toggleCard(this)">
+    <div class="icon">⚡</div>
+    <h3>DePIN Bandwidth Agent</h3>
+    <div class="desc">Share unused bandwidth to the global decentralized infrastructure network.</div>
+    <div class="earn">+$9 – $51 / day</div>
+    <div class="toggle active"></div>
+  </div>
+
+  <!-- Gaming Agent -->
+  <div class="agent-card" onclick="toggleCard(this)">
+    <div class="icon">🎮</div>
+    <h3>Cloud Gaming Agent</h3>
+    <div class="desc">Rent your GPU to cloud gaming users worldwide.</div>
+    <div class="earn">+$22 – $110 / day</div>
+    <div class="toggle"></div>
+  </div>
+
+</div>
+
+<div class="terminal" id="terminal">
+  <div>[RenderAgent] Online — monitoring GPU queue…</div>
+  <div>[ArbitrageAgent] 12 trades executed — +$84.20</div>
+  <div>[DePIN] Connected to 847 global relays</div>
+  <div>[System] Daily bonus claimed — +$12.40</div>
+</div>
+
+</main>
+
+<script>
+function toggleCard(card){
+  card.classList.toggle('enabled');
+  const t = card.querySelector('.toggle');
+  t.classList.toggle('active');
+
+  const name = card.querySelector('h3').textContent;
+  const msg = card.classList.contains('enabled')
+    ? `[${name}] Activated`
+    : `[${name}] Deactivated — earning paused`;
+
+  writeLog(msg);
+}
+
+function writeLog(text){
+  const term = document.getElementById('terminal');
+  const line = document.createElement('div');
+  line.textContent = text;
+  term.appendChild(line);
+  term.scrollTop = term.scrollHeight;
+}
+
+// Auto simulator
+setInterval(()=>{
+  const events=[
+    "[RenderAgent] Render complete — +$41.20",
+    "[ArbitrageAgent] Opportunity taken — +$127.81",
+    "[LLM] Inference task served — +$0.94",
+    "[DePIN] Bandwidth reward — +$8.10",
+    "[Gaming] Session completed — +$67.00"
+  ];
+  writeLog(events[Math.floor(Math.random()*events.length)]);
+},5000);
+</script>
+
+</body>
+</html>

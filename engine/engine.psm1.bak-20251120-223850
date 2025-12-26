@@ -1,0 +1,21 @@
+﻿function Get-EngineConfig {
+    Get-Content "C:\BRIDGE_AI_OS\engine\engine.json" | ConvertFrom-Json
+}
+
+function Get-Modules {
+    Get-ChildItem -Directory "C:\BRIDGE_AI_OS\modules" | Select-Object Name
+}
+
+function Start-Module {
+    param([string]$Name)
+    $path = "C:\BRIDGE_AI_OS\modules\" + $Name + "\start.ps1"
+    if (Test-Path $path) { powershell -File $path }
+}
+
+function Stop-Module {
+    param([string]$Name)
+    $path = "C:\BRIDGE_AI_OS\modules\" + $Name + "\stop.ps1"
+    if (Test-Path $path) { powershell -File $path }
+}
+
+Export-ModuleMember -Function *

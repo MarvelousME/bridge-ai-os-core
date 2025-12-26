@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS • Installer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --primary: #00ffff;
+    --accent: #ff00ff;
+    --text: #ffffff;
+    --glass: rgba(15, 15, 45, 0.65);
+    --border: rgba(0, 255, 255, 0.4);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #000;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 30%, #0a000ff20 0%, #000000 60%);
+  }
+
+  .installer {
+    width: 90%;
+    max-width: 560px;
+    backdrop-filter: blur(30px);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 0 100px rgba(0,255,255,0.3),
+                inset 0 0 60px rgba(0,255,255,0.05);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    position: relative;
+    animation: float 8s infinite ease-in-out;
+  }
+
+  .logo {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #000;
+    box-shadow: 0 0 60px rgba(0,255,255,0.7);
+  }
+
+  h1 {
+    font-size: 3.8rem;
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+  }
+
+  .status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.4rem;
+    margin: 2rem 0;
+    color: var(--primary);
+    min-height: 2.8rem;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 2.5rem 0;
+    border: 1px solid var(--border);
+  }
+  .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    transition: width 0.6s ease;
+    box-shadow: 0 0 30px var(--primary);
+  }
+
+  .big-button {
+    width: 100%;
+    padding: 1.8rem;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    background: linear-gradient(45deg, #00ffff, #ff00ff);
+    color: #000;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    box-shadow: 0 0 80px rgba(0,255,255,0.6);
+    transition: all 0.4s;
+  }
+  .big-button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 120px rgba(0,255,255,0.9);
+  }
+  .big-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .terminal {
+    margin-top: 2rem;
+    background: #000000cc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: #00ff9d;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .terminal::before {
+    content: "LIVE INSTALL LOG";
+    position: absolute;
+    top: -12px; left: 20px;
+    background: #000;
+    padding: 0 10px;
+    font-size: 0.8rem;
+    color: var(--primary);
+  }
+
+  .log-line {
+    opacity: 0;
+    animation: fade 0.8s forwards;
+  }
+
+  footer {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes fade {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="installer">
+  <div class="logo">B</div>
+  <h1>BRIDGE AI OS</h1>
+  <p style="font-size:1.3rem; margin:1.5rem 0; opacity:0.9;">
+    Your node is about to start earning passive income
+  </p>
+
+  <div class="status" id="status">Preparing secure download...</div>
+
+  <div class="progress-bar">
+    <div class="fill" id="fill"></div>
+  </div>
+
+  <button class="big-button" id="installBtn">
+    START INSTALL (8 SECONDS)
+  </button>
+
+  <div class="terminal" id="terminal">
+    <div class="log-line">› Verifying system compatibility...</div>
+  </div>
+
+  <footer>
+    Installer v0.9.21 • 100% open-source • No data collection
+  </footer>
+</div>
+
+<script>
+const status = document.getElementById('status');
+const fill = document.getElementById('fill');
+const terminal = document.getElementById('terminal');
+const btn = document.getElementById('installBtn');
+
+const logLines = [
+  "› Verifying system compatibility... OK",
+  "› Downloading Bridge daemon (47.3 MB)...",
+  "› Validating SHA-384 checksum...",
+  "› Extracting to /opt/bridge-ai...",
+  "› Installing NVIDIA/AMD runtime hooks...",
+  "› Registering node on global mesh...",
+  "› Generating wallet keypair (ed25519)...",
+  "› Connected to 1,847,291 peers",
+  "› Starting reward miner...",
+  "✓ Installation complete. Welcome to the network!",
+  "Your node is now earning $0.41/min (estimated)"
+];
+
+let progress = 0;
+let lineIndex = 0;
+
+btn.addEventListener('click', () => {
+  btn.disabled = true;
+  btn.textContent = "INSTALLING... DO NOT CLOSE";
+
+  const interval = setInterval(() => {
+    progress += Math.random() > 0.3 ? 8 : 14;
+    if (progress > 100) progress = 100;
+    fill.style.width = progress + '%';
+
+    if (lineIndex < logLines.length) {
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.innerHTML = logLines[lineIndex];
+      terminal.appendChild(line);
+      terminal.scrollTop = terminal.scrollHeight;
+      lineIndex++;
+    }
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      status.textContent = "Ready — Earning has started automatically";
+      status.style.color = '#00ff9d';
+      btn.textContent = "LAUNCHED — CHECK TRAY ICON";
+      btn.style.background = '#00ff00';
+      btn.style.color = '#000';
+
+      // Final celebration
+      setTimeout(() => {
+        alert("BRIDGE AI OS is now running in background.\n\nYou are officially earning passive income.\n\nDashboard: bridgeai.local:4848");
+      }, 1500);
+    } else {
+      status.textContent = `Downloading... ${Math.floor(progress)}%`;
+    }
+  }, 700 + Math.random() * 600);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+﻿{
+  "autoActivate": false,
+  "suspiciousThreshold": 3,
+  "illusionLevel": "medium",
+  "fakeDashboard": true,
+  "fakeFilesCount": 60,
+  "fakeProcessesCount": 18,
+  "logIntrusions": true,
+  "supervisorAutoRegister": true,
+  "alertOnActivate": false
+}

@@ -1,0 +1,27 @@
+﻿{
+    "recentKeyFiles":  [
+                           {
+                               "path":  "",
+                               "sizeKB":  0.2,
+                               "name":  "gateway.json",
+                               "modified":  "2025-11-20T23:23:40"
+                           },
+                           {
+                               "path":  "",
+                               "sizeKB":  0.1,
+                               "name":  "state.json",
+                               "modified":  "2025-11-20T20:35:00"
+                           },
+                           {
+                               "path":  "",
+                               "sizeKB":  6.4,
+                               "name":  "gateway.py",
+                               "modified":  "2025-11-20T18:52:56"
+                           }
+                       ],
+    "contractFiles":  0,
+    "root":  "C:\\BRIDGE_AI_OS\\gateway",
+    "hasVision":  false,
+    "generated":  "2025-11-20T23:32:53",
+    "nodeFolders":  0
+}

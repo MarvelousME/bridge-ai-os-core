@@ -1,0 +1,3 @@
+﻿$stamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+Set-Content -Path "C:\BRIDGE_AI_OS\engine\logs\health.log" -Value "HEARTBEAT: $stamp" -Encoding UTF8
+Write-Host "[HEALTH] $stamp"

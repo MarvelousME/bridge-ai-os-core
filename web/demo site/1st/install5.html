@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS — Pays You to Run</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cyan:#00ffff;--magenta:#ff00ff;--green:#00ff44;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:#000;color:#fff;font-family:'JetBrains Mono',monospace;
+    min-height:100dvh;overflow-x:hidden;
+    background:radial-gradient(circle at 50% 0%,#001122 0%,#000 70%);
+  }
+
+  .hero{
+    min-height:100dvh;display:flex;flex-direction:column;
+    justify-content:center;
+    align-items:center;padding:0 1.5rem;position:relative;
+  }
+  .orb{
+    position:absolute;width:120vw;height:120vw;max-width:800px;max-height:800px;
+    top:-20%;left:50%;transform:translateX(-50%);
+    border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--cyan),var(--magenta),#000);
+    filter:blur(80px);opacity:0.35;animation:pulse 9s infinite alternate;
+  }
+
+  h1{
+    font-family:'Orbitron',sans-serif;font-size:clamp(3rem,11vw,7rem);
+    font-weight:900;line-height:0.9;text-align:center;
+    background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--green));
+    -webkit-background-clip:text;color:transparent;
+    text-shadow:0 0 60px rgba(0,255,255,0.5);
+    margin:0;
+  }
+  .tagline{
+    font-size:clamp(1.3rem,5vw,2.2rem);text-align:center;
+    margin:1.8rem 0 2.Line-height:1.4;
+    background:linear-gradient(90deg,#ccc,#fff);
+    -webkit-background-clip:text;color:transparent;
+    max-width:90%;
+  }
+
+  .stats{
+    display:flex;flex-wrap:wrap;gap:2rem 3rem;justify-content:center;
+    margin:3rem 0 4rem;width:100%;
+  }
+  .stat{
+    text-align:center;flex:1 1 140px;min-width:140px;
+  }
+  .num{
+    font-size:clamp(2.4rem,8vw,4rem);font-weight:700;line-height:1;
+    background:linear-gradient(90deg,var(--cyan),var(--magenta));
+    -webkit-background-clip:text;color:transparent;
+  }
+  .label{
+    font-size:0.95rem;opacity:0.85;margin-top:0.4rem;
+  }
+
+  .btn{
+    padding:1.4rem 3.5rem;font-size:clamp(1.6rem,5vw,2rem);
+    font-weight:700;font-family:'Orbitron',sans-serif;
+    background:linear-gradient(45deg,var(--cyan),var(--magenta));
+    color:#000;border:none;border-radius:100px;
+    cursor:pointer;box-shadow:0 0 80px rgba(0,255,255,0.6);
+    transition:0.4s;
+  }
+  .btn:active{transform:scale(0.95);}
+
+  .terminal{
+    width:100%;padding:2rem 1.5rem 4rem;
+    background:rgba(0,255,255,0.03);border-top:1px solid rgba(0,255,255,0.2);
+    font-size:0.95rem;line-height:2;
+  }
+  .terminal > div{
+    opacity:0;transform:translateY(20px);animation:fadeUp 1s forwards;
+  }
+
+  @keyframes pulse{from{transform:translateX(-50%) scale(1);}to{transform:translateX(-50%) scale(1.4);}}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="orb"></div>
+
+  <h1>BRIDGE<br>AI OS</h1>
+
+  <p class="tagline">
+    The operating system that runs AI agents<br>and pays you while you sleep
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num" id="nodes">1,847,291</div>
+      <div class="label">Active Nodes</div>
+    </div>
+    <div class="stat">
+      <div class="num">$128.4M</div>
+      <div class="label">Total Paid Out</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="rate">$1.84M</div>
+      <div class="label">Paid Today</div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="alert('Installer drops December 2025 — Join waitlist: bridgeai@proton.me')">
+    INSTALL FREE — 8 SECONDS
+  </button>
+</div>
+
+<div class="terminal" id="terminal">
+  <div>> New RTX 4090 node — Dubai — $127/day projected</div>
+  <div>> Arbitrage fleet profit share — +$312,847</div>
+  <div>> 1,850,000 nodes milestone reached!</div>
+  <div>> User in Nigeria just hit $10K lifetime</div>
+  <div>> Render payout wave — $1.2M distributed</div>
+</div>
+
+<script>
+// Perfect mobile counters
+setInterval(()=>{
+  let n = parseInt(document.getElementById('nodes').textContent.replace(/,/g,'')) || 1847291;
+  n += Math.floor(Math.random()*2800 + 900);
+  document.getElementById('nodes').textContent = n.toLocaleString();
+
+  let r = parseFloat(document.getElementById('rate').textContent.replace(/[^0-9.]/g,'')) || 1.84;
+  r += Math.random()*0.08 + 0.02;
+  document.getElementById('rate').textContent = '$' + r.toFixed(2) + 'M';
+}, 2800);
+
+// Live terminal feed (mobile-optimized)
+const lines = [
+  "Whale cluster online — 10,000 nodes — Brazil",
+  "Daily record broken — $1.92M distributed",
+  "New user from Kenya — $84/day passive",
+  "v3 beta whitelist opening soon...",
+  "Node upgraded — earnings +41%",
+  "Network TVL: $42.1M and rising"
+];
+let i = 0;
+setInterval(()=>{
+  const div = document.createElement('div');
+  div.textContent = '> ' + lines[i % lines.length];
+  i++;
+  document.getElementById('terminal').prepend(div);
+  // keep only last 12 lines on mobile
+  while(document.getElementById('terminal').children.length > 12){
+    document.getElementById('terminal').removeChild(document.getElementById('terminal').lastChild);
+  }
+}, 3400);
+</script>
+</body>
+</html>

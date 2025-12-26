@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRIDGE AI OS — The OS That Pays You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a1f;
+    --primary: #00eaff;
+    --accent: #ff00aa;
+    --text: #e0f8ff;
+    --terminal-bg: #0d0d2b;
+    --terminal-text: #00ff9d;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto Mono', monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Hero Section */
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .orb-container {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 900;
+    background: linear-gradient(90deg, #00eaff, #ff00aa, #7d00ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 60px rgba(0,234,255,0.7);
+    letter-spacing: 8px;
+  }
+  .tagline {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #00eaff, #ffffff);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 500;
+    margin: 1.5rem 0 3rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .stats {
+    display: flex;
+    gap: 5rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .stat .number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-shadow: 0 0 40px var(--primary);
+  }
+  .stat div:last-child {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    letter-spacing: 1px;
+  }
+  .btn {
+    padding: 1.5rem 4rem;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(45deg, #00eaff, #ff00aa);
+    border: none;
+    border-radius: 100px;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 0 0 60px rgba(0,234,255,0.8);
+    transition: all 0.4s ease;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn:hover {
+    transform: translateY(-10px) scale(1.08);
+    box-shadow: 0 0 100px rgba(0,234,255,1);
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: rotate(45deg);
+    transition: all 0.8s;
+    opacity: 0;
+  }
+  .btn:hover::after { opacity: 1; left: 100%; }
+
+  /* Terminal Section */
+  .terminal-wrapper {
+    height: 380px;
+    background: var(--terminal-bg);
+    border-top: 3px solid var(--primary);
+    box-shadow: 0 -20px 60px rgba(0,234,255,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .terminal-header {
+    background: #111122;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: var(--primary);
+  }
+  .dot { width:14px; height:14px; border-radius:50%; }
+  .red { background:#ff5f56; }
+  .yellow { background:#ffbd2e; }
+  .green { background:#27c93f; }
+  .terminal {
+    height: calc(100% - 50px);
+    padding: 20px;
+    overflow-y: auto;
+    color: var(--terminal-text);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .terminal::-webkit-scrollbar { width: 8px; }
+  .terminal::-webkit-scrollbar-track { background: transparent; }
+  .terminal::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+  .prompt::before {
+    content: "bridge@node-$ ";
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .blink {
+    animation: blink 1s infinite;
+  }
+  @keyframes blink {
+    0%,50% { opacity: 1; }
+    51%,100% { opacity: 0; }
+  }
+
+  /* Particles Background */
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="hero">
+  <div class="orb-container">
+    <svg width="420" height="420" viewBox="0 0 420 420" class="glow">
+      <defs>
+        <radialGradient id="orbGradient">
+          <stop offset="0%" stop-color="#00eaff"/>
+          <stop offset="50%" stop-color="#7d00ff"/>
+          <stop offset="100%" stop-color="#0a0a1f"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="30" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <circle cx="210" cy="210" r="140" fill="url(#orbGradient)" filter="url(#glow)" opacity="0.9">
+        <animate attributeName="r" values="130;160;130" dur="6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="210" y="200" text-anchor="middle" font-family="Orbitron" font-size="56" fill="white" font-weight="900">BRIDGE</text>
+      <text x="210" y="250" text-anchor="middle" font-family="Orbitron" font-size="28" fill="#00eaff">AI OS</text>
+    </svg>
+  </div>
+
+  <h1>BRIDGE AI OS</h1>
+  <p class="tagline">The operating system that runs AI agents<br>and pays you while you sleep.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="number" id="nodes">0</div>
+      <div>Active Nodes Worldwide</div>
+    </div>
+    <div class="stat">
+      <div class="number" id="earnings">$0M</div>
+      <div>Total Earned by Users</div>
+    </div>
+    <div class="stat">
+      <div class="number" id="uplift">0</div>
+      <div>Lives Transformed</div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="alert('Installer drops December 2025 — Secure your spot: bridgeai@proton.me')">
+    INSTALL FREE (8 SECONDS)
+  </button>
+</div>
+
+<div class="terminal-wrapper">
+  <div class="terminal-header">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+    <span>BRIDGE GLOBAL NETWORK — LIVE FEED</span>
+  </div>
+  <div class="terminal" id="terminal"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+// Particles.js background
+particlesJS('particles', {
+  "particles": {
+    "number": { "value": 80 },
+    "color": { "value": ["#00eaff", "#ff00aa", "#7d00ff"] },
+    "shape": { "type": "circle" },
+    "opacity": { "value": 0.6, "random": true },
+    "size": { "value": 4, "random": true },
+    "line_linked": { "enable": true, "distance": 150, "color": "#00eaff", "opacity": 0.3, "width": 1 },
+    "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": { "onhover": { "enable": true, "mode": "repulse" } },
+    "modes": { "repulse": { "distance": 100, "duration": 0.4 } }
+  }
+});
+
+// Live Counters (more realistic growth)
+let nodes = 1823491;
+let earnings = 124820000; // cents
+let uplift = 3792841;
+
+setInterval(() => {
+  nodes += Math.floor(Math.random() * 2400 + 800);
+  earnings += Math.floor(Math.random() * 420000 + 180000);
+  uplift += Math.floor(Math.random() * 6200 + 1800);
+
+  document.getElementById('nodes').textContent = nodes.toLocaleString();
+  document.getElementById('earnings').textContent = '$' + (earnings/1000000).toFixed(2) + 'M';
+  document.getElementById('uplift').textContent = uplift.toLocaleString();
+}, 120);
+
+// Terminal Live Feed
+const terminal = document.getElementById('terminal');
+const messages = [
+  "Node 0x9f3a... joined from Singapore — +$0.47",
+  "AI Agent 'CryptoWhale' completed arbitrage — +$312.81",
+  "New node cluster activated in Lagos, Nigeria (47 nodes)",
+  "User @degen420 claimed daily rewards — +$18.92",
+  "Bridge Network hashrate: 4.92 PH/s ▲ 0.8%",
+  "Node 0x12eb... (Germany) mining GPT-5 inference — +$1.12/min",
+  "Passive income stream #33821 started — projected $42/day",
+  "Node 0x7c4d... upgraded to v2.1.4 — performance +34%",
+  "AI Agent 'RenderBot' rendered 8K video — earned $89.20",
+  "Total network rewards distributed today: $1,847,392",
+  "New record: 1,843,921 active nodes online",
+  "User from Kenya just earned $50 while sleeping",
+  "Bridge AI OS v3 beta whitelist opening soon...",
+  "Decentralized. Unstoppable. Profitable."
+];
+
+let i = 0;
+function addLine() {
+  const line = document.createElement('div');
+  const msg = messages[i % messages.length];
+  i++;
+  
+  if (Math.random() > 0.7) {
+    // Occasionally show a "real-time" custom message
+    const cities = ["Tokyo", "New York", "Dubai", "São Paulo", "Berlin", "Mumbai", "Sydney", "Toronto"];
+    const city = cities[Math.floor(Math.random() * cities.length)];
+    const amount = (Math.random() * 800 + 10).toFixed(2);
+    line.innerHTML = `<span class="prompt"></span>New node online — ${city} — +$${amount}/day projected`;
+  } else {
+    line.innerHTML = `<span class="prompt"></span>${msg}`;
+  }
+  
+  line.style.opacity = 0;
+  terminal.prepend(line);
+  
+  // Fade in
+  setTimeout(() => line.style.opacity = 1, 100);
+  
+  // Remove old lines
+  if (terminal.children.length > 30) {
+    terminal.removeChild(terminal.lastChild);
+  }
+  
+  // Scroll to top (newest)
+  terminal.scrollTop = 0;
+}
+
+setInterval(addLine, 2800);
+addLine(); // initial
+</script>
+</body>
+</html>

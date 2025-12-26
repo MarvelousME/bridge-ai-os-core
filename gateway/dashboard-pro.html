@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BRIDGE AI — PRO Dashboard</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;background:#0f1720;color:#e6eef8;margin:0;padding:18px}
+    h1{margin:0 0 12px;color:#00eaff}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:#0b1220;padding:12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);min-width:220px;flex:1}
+    .tile{font-size:28px;font-weight:700}
+    button{background:#122; color:#9ff;padding:8px 10px;border-radius:6px;border:1px solid #224;cursor:pointer}
+    pre{background:#041323;padding:8px;border-radius:6px;overflow:auto;max-height:240px}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:6px 8px;text-align:left}
+    th{color:#9ff;font-size:12px}
+  </style>
+</head>
+<body>
+  <h1>BRIDGE AI • PRO Dashboard (Auto)</h1>
+
+  <div class="row">
+    <div class="card" style="max-width:320px">
+      <div>Command Server</div>
+      <div id="server" class="tile">—</div>
+      <div style="margin-top:8px">
+        <button onclick="doCmd('route-test')">Route Test</button>
+        <button onclick="doCmd('status')">Get Status</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>Live CPU</div>
+      <div id="cpu" class="tile">—%</div>
+      <div style="margin-top:8px">Memory: <span id="mem">—%</span></div>
+    </div>
+
+    <div class="card">
+      <div>FirewallAgents</div>
+      <div id="fw" class="tile">—</div>
+      <div style="margin-top:8px">
+        <button onclick="doCmd('fw-start')">Start FW</button>
+        <button onclick="doCmd('fw-stop')">Stop FW</button>
+        <button onclick="doCmd('fw-restart')">Restart FW</button>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">Top Processes</h3>
+  <div class="card">
+    <table id="procTable"><thead><tr><th>PID</th><th>Name</th><th>CPU</th><th>MB</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <h3 style="margin-top:18px">Realtime Log (combined)</h3>
+  <div class="card">
+    <pre id="log">Loading logs…</pre>
+  </div>
+
+  <script>
+    const base = location.protocol + "//127.0.0.1:8081";
+    // SSE stream for live metrics
+    let es;
+    function startSSE(){
+      if (es) try{es.close()}catch{}
+      es = new EventSource(base + "/stream");
+      es.onopen = ()=>{document.getElementById("server").innerHTML = "ONLINE"}
+      es.onerror = ()=>{document.getElementById("server").innerHTML = "OFFLINE"}
+      es.onmessage = (ev) => {
+        try {
+          const d = JSON.parse(ev.data);
+          document.getElementById("cpu").innerText = (d.cpuPercent ?? d.cpu ?? "-") + "%";
+          document.getElementById("mem").innerText = (d.memPercent ?? d.mem ?? "-") + "%";
+          // processes
+          const tbody = document.querySelector("#procTable tbody");
+          tbody.innerHTML = "";
+          if (d.processes){
+            d.processes.forEach(p=>{
+              const tr = document.createElement("tr");
+              tr.innerHTML = `<td>${p.pid}</td><td>${p.name}</td><td>${p.cpu}</td><td>${p.memMb ?? p.mem}</td>`;
+              tbody.appendChild(tr);
+            });
+          }
+        } catch(e){}
+      }
+    }
+    startSSE();
+
+    // poll logs (combined)
+    async function pollLogs(){
+      try {
+        const paths = [
+          "/gateway/bridge-log.txt",
+          "/modules/FirewallAgents/logs/worker.log"
+        ];
+        let combined = "";
+        for (const p of paths){
+          try {
+            const r = await fetch(p + "?_=" + Date.now());
+            if (r.ok) combined += (await r.text()) + "\n\n";
+          } catch(e){}
+        }
+        document.getElementById("log").innerText = combined || "No logs found";
+      } catch(e){}
+    }
+    setInterval(pollLogs, 2000);
+    pollLogs();
+
+    // simple action runner
+    async function doCmd(cmd){
+      try {
+        const r = await fetch(base + "/?cmd=" + encodeURIComponent(cmd));
+        const j = await r.json();
+        alert("CMD: " + cmd + " -> " + JSON.stringify(j).slice(0,300));
+        // update fw tile for status queries
+        if (cmd === "status" || cmd === "fw-status" || cmd === "fw-start" || cmd === "fw-stop") {
+          try {
+            const st = await fetch(base + "/?cmd=fw-status");
+            const js = await st.json();
+            document.getElementById("fw").innerHTML = (js.running ? "RUNNING" : "STOPPED");
+          } catch {}
+        }
+      } catch(e){
+        alert("Request failed: " + e.message);
+      }
+    }
+
+    // initial fw status check
+    setTimeout(()=>doCmd('fw-status'), 1200);
+  </script>
+</body>
+</html>
